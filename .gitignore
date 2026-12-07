@@ -1,0 +1,7 @@
+.DS_Store
+~$*.xlsx
+__pycache__/
+*.pyc
+.venv/
+# Raw filings are large; list them in sources.md instead
+data/raw/*.pdf
