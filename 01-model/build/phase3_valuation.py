@@ -32,19 +32,19 @@ PCT, PCT2, N1, N0, BPS = "0.0%", "0.00%", '#,##0.0;(#,##0.0);"–"', '#,##0;(#,#
 
 # (row, label, value, number format, unit, source, note, is_estimate)
 ASSUMPTIONS = [
-    (5, "Valuation date", datetime(2026, 12, 4), "d mmm yyyy", "", "S7", "Close of 4 Dec 2026; re-pull on the day the note is written", False),
-    (6, "Share price", 843.8, "0.00", "EUR", "S7", "Close 4 Dec 2026 (Yahoo weekly series ends at the same value); re-pull on valuation day", False),
+    (5, "Valuation date", datetime(2026, 12, 7), "d mmm yyyy", "", "S7", "Close of Mon 7 Dec 2026 (Phase 4 re-pull; Phase 3 used the 4 Dec close). Re-pull again if the note is written on a later day", False),
+    (6, "Share price", 848.0, "0.00", "EUR", "S7", "Close 7 Dec 2026 (Google Finance and stockanalysis.com agree; previous close 843.80 on 4 Dec). Re-pull on the day the note is written", False),
     (7, "Shares outstanding (diluted, m)", 31.686419, "0.000", "m", "S3", "31,566,677 outstanding at 30 Jun 2026 + 119,742 dilutive share-plan shares (H1 2026 EPS note)", False),
-    (8, "Risk-free rate", 0.033, PCT2, "", "S9", "10-year German Bund about 3.3% (Trading Economics, mid-Nov 2026; peak 3.65% in Sep). Re-pull on valuation day", True),
+    (8, "Risk-free rate", 0.0322, PCT2, "", "S9", "10-year German Bund 3.215% on 7 Dec 2026 (Trading Economics), rounded to 3.22%. Phase 3 used 3.3% (mid-Nov)", True),
     (9, "Equity risk premium", 0.042, PCT2, "", "S9", "Damodaran implied S&P 500 ERP 4.20% (1 Oct 2026). Lower than the 5% many practitioners use: tested in Phase 4 grid", False),
     (10, "Beta used", 1.45, "0.00", "", "S9b", "Regressed: 5y weekly vs Euro Stoxx 50, raw 1.67 (se 0.18), Blume-adjusted 1.45. 2y: raw 1.44, Blume 1.29. See WACC tab", False),
     (11, "Beta (peer-derived), cross-check", None, "0.00", "", "", "Phase 4 (needs peer betas and leverage)", False),
     (12, "Pre-tax cost of debt", 0.05, PCT, "", "EST", "Only used on the WACC tab for completeness: equity weight is 100% (no financial debt); leases deducted as debt in the bridge", True),
     (13, "Tax rate", 0.245, PCT, "", "S3", "H1 2026 effective rate 24.44% (statutory 25.8%, innovation box)", False),
     (14, "Terminal growth", 0.03, PCT, "", "EST", "Below the risk-free rate; about euro-area nominal GDP growth", True),
-    (15, "Exit EV/EBITDA multiple", 14.0, '0.0"x"', "x", "EST", "Cross-check only; replaced by the comps median in Phase 4", True),
+    (15, "Exit EV/EBITDA multiple", 14.0, '0.0"x"', "x", "EST", "Cross-check only. Peer median EV/EBITDA is far lower (low-growth peers), so no single multiple is imposed: see Comps tab for the range", True),
     (16, "Volume growth FY2027E (base)", 0.22, PCT, "", "EST", "Q3 2026 volume +30%, H1 2026 +24%; FY27 steps down as the large-customer comparison and tiering bite. Base-case tuning is Phase 4", True),
-    (17, "Yield decline per year", 0.025, PCT, "", "EST", "About 0.4 bps a year at today's 16 bps: roughly the pace of the last year (F2: 0.5 bps within-segment). Yield falls by this % each year in every segment", True),
+    (17, "Yield decline per year", 0.033, PCT, "", "EST", "Phase 4 correction (was 2.5%, which understated F2). Take rate excl. the large customer fell 2.6% (H1 24 to H1 25) then 3.9% (H1 25 to H1 26): average 3.3%. About 0.5 bps a year, as Phase 1 concluded. Yield falls by this % each year in every segment", True),
     (18, "EBITDA margin FY2031E (base)", 0.53, PCT, "", "EST", "F4 verdict: recurring-led, borderline, so the old 'above 55%' objective is not assumed. Linear from FY2027E", True),
     (19, "Capex % net revenue (steady state)", 0.05, PCT, "", "S3", "Adyen: capex 'returns towards historical levels' after 2026 (5%)", False),
     (20, "D&A % net revenue FY2031E", 0.045, PCT, "", "EST", "Falls from 5.9% towards below capex (a growing business spends more than it depreciates)", True),
@@ -411,9 +411,14 @@ def main():
         ("S9b", "Weekly closes: Adyen (ADYEN.AS) and Euro Stoxx 50, Dec 2021 to 30 Nov 2026, for the beta regression", "Yahoo Finance",
          "https://finance.yahoo.com/quote/ADYEN.AS", "7 Dec 2026", "Secondary market data", "In data/extracted/beta-prices-weekly.csv"),
     ]
-    for i, row in enumerate(adds):
+    have = {so.cell(r, 1).value: r for r in range(5, last + 1)}
+    for row in adds:  # idempotent: update in place if the ID is already there, else append
+        r = have.get(row[0])
+        if r is None:
+            last += 1
+            r = last
         for j, v in enumerate(row, 1):
-            so.cell(last + 1 + i, j, v)
+            so.cell(r, j, v)
     st = wb["Start here"]
     st["A3"] = ("Status: Phases 1–3 done (History, Yield bridge, Costs, Pricing break-even, Forecast, DCF, WACC). "
                 "Reverse DCF, comps, scenarios and sensitivities come in Phase 4.")

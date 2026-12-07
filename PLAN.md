@@ -60,7 +60,7 @@ Each action states what would change my mind.
 | **C. Did the trade-off pay?** | F3 | Break-even model: revenue forgone per bp cut vs extra volume needed, by merchant size band (bands labelled as estimates) |
 | **The call** | F6 | **Preview note** locked and committed ~6 Feb; **reaction note** within 48h of 11 Feb results |
 
-The decision-rule thresholds (±5 pp, 60%, 10%) are my judgement, set before the data. If one turns out to be badly chosen, the note says so rather than quietly moving it.
+The decision-rule thresholds (±5 pp, 60%, 5%) are my judgement, set before the data. If one turns out to be badly chosen, the note says so rather than quietly moving it.
 
 Out of scope (deliberately): Power BI dashboard, Talon.One/Orb acquisition returns (deal prices are now disclosed: €750m + $335m; optional add-on if time allows), full Wero analysis (one paragraph linking to the Wero project).
 

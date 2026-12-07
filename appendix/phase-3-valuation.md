@@ -1,5 +1,7 @@
 # Phase 3: The valuation engine
 
+> **Updated in Phase 4 (7 Dec 2026):** the figures below are the Phase 3 first pass (€1,197 at price €843.80). After a consistency fix (take-rate decline 2.5% → 3.3% a year, as Phase 1 found) and a re-pull of price and Bund, the base case is **€1,178** at €848.00 (F5: 11.2% of equity value; FY2031E take rate 13.6 bps). See [phase-4-implied-growth.md](phase-4-implied-growth.md#what-changed-since-phase-3-and-why).
+
 Built 7 Dec 2026. Model tabs: `Assumptions`, `Forecast`, `DCF`, `WACC` in [`01-model/adyen-model.xlsx`](../01-model/adyen-model.xlsx), rebuilt by [`01-model/build/phase3_valuation.py`](../01-model/build/phase3_valuation.py). Independent recalculation: [`01-model/check/dcf_check.py`](../01-model/check/dcf_check.py).
 
 ## Result
