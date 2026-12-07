@@ -1,0 +1,47 @@
+metric,period,value,unit,source,note
+processed_volume,H1 2025,649.0,EUR bn,S3b,
+processed_volume,H2 2025,745.3,EUR bn,S2,
+processed_volume,H1 2026,803.8,EUR bn,S3,
+processed_volume,Q3 2026,451.1,EUR bn,S1,
+net_revenue,H1 2025,1093.5,EUR m,S3b,
+net_revenue,H2 2025,1270.7,EUR m,S2,
+net_revenue,H1 2026,1302.9,EUR m,S3,
+net_revenue,Q3 2026,738.1,EUR m,S1,
+take_rate,H1 2024,14.7,bps,S3b,Adyen-reported
+take_rate,H2 2024,16.2,bps,S3b,Adyen-reported
+take_rate,H1 2025,16.8,bps,S3b,Adyen-reported
+take_rate,H2 2025,17.1,bps,S2,Adyen-reported
+take_rate,H1 2026,16.2,bps,S3,Adyen-reported
+take_rate,Q3 2026,16.4,bps,S1,derived: net revenue / volume
+net_revenue_digital,H1 2025,638.9,EUR m,S3b,
+net_revenue_unified_commerce,H1 2025,334.1,EUR m,S3b,
+net_revenue_platforms,H1 2025,120.5,EUR m,S3b,
+net_revenue_digital,H1 2026,719.7,EUR m,S3,
+net_revenue_unified_commerce,H1 2026,417.7,EUR m,S3,
+net_revenue_platforms,H1 2026,165.5,EUR m,S3,
+volume_digital,H1 2026,427.9,EUR bn,S3,+17% YoY
+volume_unified_commerce,H1 2026,240.9,EUR bn,S3,+27% YoY
+volume_platforms,H1 2026,135.0,EUR bn,S3,+42% YoY
+net_revenue_digital,Q3 2026,387.4,EUR m,S1,
+net_revenue_unified_commerce,Q3 2026,250.5,EUR m,S1,
+net_revenue_platforms,Q3 2026,100.2,EUR m,S1,
+ebitda,H1 2025,543.7,EUR m,S3b,margin 50%
+ebitda,H2 2025,702.1,EUR m,S2,margin 55%
+ebitda,H1 2026,641.5,EUR m,S3,margin 49% (50% excl. EUR 6.0m deal costs)
+operating_expenses,H1 2026,738.0,EUR m,S3,+21% YoY
+employee_benefits,H1 2026,431.1,EUR m,S3,+15% YoY
+other_operating_expenses,H1 2026,229.8,EUR m,S3,+31% YoY
+fte,H1 2026,5020,people,S3,
+finance_income,H1 2025,138.7,EUR m,S3b,
+finance_income,H2 2025,128.9,EUR m,S2,
+finance_income,H1 2026,143.2,EUR m,S3,19.9% of pre-tax income (720.0)
+income_before_tax,H1 2026,720.0,EUR m,S3,
+net_income,H1 2026,544.1,EUR m,S3,
+capex,H1 2026,64.1,EUR m,S3,5% of net revenue
+cash_total,H1 2026,12392.8,EUR m,S3,
+payables_to_merchants_and_fis,H1 2026,8097.4,EUR m,S3,
+receivables_from_merchants_and_fis,H1 2026,602.8,EUR m,S3,
+cash_excl_merchant_balances,H1 2026,4900,EUR m,S3,Adyen-stated; reconciles to 4898
+acquisition_talon_one,2026,750,EUR m,S3,preliminary consideration; 69.8 in shares
+acquisition_orb,2026,335,USD m,S3,preliminary consideration; 33.2 in shares
+share_price,2026-12-04 close,843.80,EUR,S7,1Y -36.75%; 52w 772.40-1485.00
