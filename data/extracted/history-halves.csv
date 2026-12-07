@@ -1,0 +1,339 @@
+metric,period,value,unit,source,note
+processed_volume,H1 2019,104.6,EUR bn,S6,
+processed_volume,H2 2019,135.0,EUR bn,S6,
+processed_volume,H1 2020,129.1,EUR bn,S6,
+processed_volume,H2 2020,174.5,EUR bn,S6,
+processed_volume,H1 2021,216.0,EUR bn,S6,
+processed_volume,H2 2021,300.0,EUR bn,S6,
+processed_volume,H1 2022,345.8,EUR bn,S6,
+processed_volume,H2 2022,421.7,EUR bn,S6,
+processed_volume,H1 2023,426.0,EUR bn,S6,
+processed_volume,H2 2023,544.1,EUR bn,S6,
+processed_volume,H1 2024,619.5,EUR bn,S6,
+processed_volume,H2 2024,666.4,EUR bn,S6,
+processed_volume,H1 2025,649.0,EUR bn,S3b,
+processed_volume,H2 2025,745.3,EUR bn,S2,
+processed_volume,H1 2026,803.8,EUR bn,S3,
+volume_digital,H1 2023,267.1,EUR bn,S6,
+volume_digital,H2 2023,338.4,EUR bn,S6,
+volume_digital,H1 2024,399.9,EUR bn,S6,
+volume_digital,H2 2024,383.5,EUR bn,S6,
+volume_digital,H1 2026,427.9,EUR bn,S3,
+volume_unified_commerce,H1 2023,109.2,EUR bn,S6,
+volume_unified_commerce,H2 2023,144.2,EUR bn,S6,
+volume_unified_commerce,H1 2024,140.5,EUR bn,S6,
+volume_unified_commerce,H2 2024,194.2,EUR bn,S6,
+volume_unified_commerce,H1 2026,240.9,EUR bn,S3,
+volume_platforms,H1 2023,49.7,EUR bn,S6,
+volume_platforms,H2 2023,61.5,EUR bn,S6,
+volume_platforms,H1 2024,79.1,EUR bn,S6,
+volume_platforms,H2 2024,88.5,EUR bn,S6,
+volume_platforms,H1 2026,135.0,EUR bn,S3,
+volume_growth_digital,H1 2025,-0.09,ratio,S3b,Adyen-reported YoY growth; used to estimate segment volume
+volume_growth_digital,H2 2025,-0.01,ratio,S2,Adyen-reported YoY growth; used to estimate segment volume
+volume_growth_unified_commerce,H1 2025,0.35,ratio,S3b,Adyen-reported YoY growth; used to estimate segment volume
+volume_growth_unified_commerce,H2 2025,0.3,ratio,S2,Adyen-reported YoY growth; used to estimate segment volume
+volume_growth_platforms,H1 2025,0.2,ratio,S3b,Adyen-reported YoY growth; used to estimate segment volume
+volume_growth_platforms,H2 2025,0.28,ratio,S2,Adyen-reported YoY growth; used to estimate segment volume
+volume_growth_excl_large_customer,H1 2025,0.23,ratio,S3b,total processed volume growth excluding a single large-volume customer
+volume_growth_excl_large_customer,H2 2025,0.19,ratio,S2,total processed volume growth excluding a single large-volume customer
+net_revenue,H1 2019,221.096,EUR m,S6,
+net_revenue,H2 2019,296.633,EUR m,S6,restated in the letter one year later (S6)
+net_revenue,H1 2020,304.807,EUR m,S6,restated in the letter one year later (S6)
+net_revenue,H2 2020,379.393,EUR m,S6,
+net_revenue,H1 2021,445.021,EUR m,S6,
+net_revenue,H2 2021,556.496,EUR m,S6,
+net_revenue,H1 2022,608.529,EUR m,S6,
+net_revenue,H2 2022,721.637,EUR m,S6,
+net_revenue,H1 2023,739.107,EUR m,S6,
+net_revenue,H2 2023,886.954,EUR m,S6,
+net_revenue,H1 2024,913.38,EUR m,S6,
+net_revenue,H2 2024,1082.694,EUR m,S6,
+net_revenue,H1 2025,1093.498,EUR m,S3b,
+net_revenue,H2 2025,1270.693,EUR m,S2,
+net_revenue,H1 2026,1302.922,EUR m,S3,
+net_revenue_digital,H1 2024,580.162,EUR m,S3b,comparatives from the following letter
+net_revenue_digital,H2 2024,649.385,EUR m,S2,comparatives from the following letter
+net_revenue_digital,H1 2025,638.86,EUR m,S3b,comparatives from the following letter
+net_revenue_digital,H2 2025,696.059,EUR m,S2,comparatives from the following letter
+net_revenue_digital,H1 2026,719.677,EUR m,S3,comparatives from the following letter
+net_revenue_unified_commerce,H1 2024,255.66,EUR m,S3b,comparatives from the following letter
+net_revenue_unified_commerce,H2 2024,334.814,EUR m,S2,comparatives from the following letter
+net_revenue_unified_commerce,H1 2025,334.103,EUR m,S3b,comparatives from the following letter
+net_revenue_unified_commerce,H2 2025,431.333,EUR m,S2,comparatives from the following letter
+net_revenue_unified_commerce,H1 2026,417.704,EUR m,S3,comparatives from the following letter
+net_revenue_platforms,H1 2024,77.558,EUR m,S3b,comparatives from the following letter
+net_revenue_platforms,H2 2024,98.495,EUR m,S2,comparatives from the following letter
+net_revenue_platforms,H1 2025,120.535,EUR m,S3b,comparatives from the following letter
+net_revenue_platforms,H2 2025,143.301,EUR m,S2,comparatives from the following letter
+net_revenue_platforms,H1 2026,165.541,EUR m,S3,comparatives from the following letter
+net_interest_income_in_net_revenue,H1 2024,2.529,EUR m,S6,
+net_interest_income_in_net_revenue,H2 2024,5.77,EUR m,S6,
+net_interest_income_in_net_revenue,H1 2025,5.973,EUR m,S3b,
+net_interest_income_in_net_revenue,H2 2025,6.6,EUR m,S2,
+net_interest_income_in_net_revenue,H1 2026,8.618,EUR m,S3,
+net_revenue_growth_cc,H1 2024,0.24,ratio,S6,Adyen-reported constant-currency growth
+net_revenue_growth_cc,H2 2024,0.22,ratio,S6,Adyen-reported constant-currency growth
+net_revenue_growth_cc,H1 2025,0.21,ratio,S3b,Adyen-reported constant-currency growth
+net_revenue_growth_cc,H2 2025,0.21,ratio,S2,Adyen-reported constant-currency growth
+net_revenue_growth_cc,H1 2026,0.21,ratio,S3,Adyen-reported constant-currency growth
+wages_and_salaries,H1 2019,45.012,EUR m,S6,
+wages_and_salaries,H2 2019,55.438,EUR m,S6,
+wages_and_salaries,H1 2020,73.868,EUR m,S6,
+wages_and_salaries,H2 2020,77.572,EUR m,S6,
+wages_and_salaries,H1 2021,98.208,EUR m,S6,
+wages_and_salaries,H2 2021,100.933,EUR m,S6,
+wages_and_salaries,H1 2022,134.944,EUR m,S6,
+wages_and_salaries,H2 2022,193.372,EUR m,S6,
+wages_and_salaries,H1 2023,247.31,EUR m,S6,
+wages_and_salaries,H2 2023,267.02,EUR m,S6,
+wages_and_salaries,H1 2024,298.481,EUR m,S6,
+wages_and_salaries,H2 2024,308.417,EUR m,S6,
+wages_and_salaries,H1 2025,322.136,EUR m,S3b,
+wages_and_salaries,H2 2025,329.441,EUR m,S2,
+wages_and_salaries,H1 2026,371.297,EUR m,S3,
+social_security_and_pension,H1 2019,9.803,EUR m,S6,
+social_security_and_pension,H2 2019,12.194,EUR m,S6,
+social_security_and_pension,H1 2020,13.733,EUR m,S6,
+social_security_and_pension,H2 2020,14.841,EUR m,S6,
+social_security_and_pension,H1 2021,20.821,EUR m,S6,
+social_security_and_pension,H2 2021,20.577,EUR m,S6,
+social_security_and_pension,H1 2022,23.561,EUR m,S6,
+social_security_and_pension,H2 2022,28.71,EUR m,S6,
+social_security_and_pension,H1 2023,38.638,EUR m,S6,
+social_security_and_pension,H2 2023,41.066,EUR m,S6,
+social_security_and_pension,H1 2024,49.012,EUR m,S6,
+social_security_and_pension,H2 2024,45.259,EUR m,S6,
+social_security_and_pension,H1 2025,53.994,EUR m,S3b,
+social_security_and_pension,H2 2025,50.616,EUR m,S2,
+social_security_and_pension,H1 2026,59.781,EUR m,S3,
+other_operating_expenses,H1 2019,40.452,EUR m,S6,
+other_operating_expenses,H2 2019,54.661,EUR m,S6,
+other_operating_expenses,H1 2020,51.594,EUR m,S6,
+other_operating_expenses,H2 2020,50.295,EUR m,S6,
+other_operating_expenses,H1 2021,53.296,EUR m,S6,
+other_operating_expenses,H2 2021,77.94,EUR m,S6,
+other_operating_expenses,H1 2022,93.777,EUR m,S6,
+other_operating_expenses,H2 2022,127.46,EUR m,S6,
+other_operating_expenses,H1 2023,126.076,EUR m,S6,
+other_operating_expenses,H2 2023,138.661,EUR m,S6,
+other_operating_expenses,H1 2024,141.603,EUR m,S6,
+other_operating_expenses,H2 2024,168.028,EUR m,S6,
+other_operating_expenses,H1 2025,174.722,EUR m,S3b,
+other_operating_expenses,H2 2025,188.594,EUR m,S2,
+other_operating_expenses,H1 2026,229.758,EUR m,S3,
+other_income_expense,H1 2019,-0.001,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2019,0.203,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2020,0.11,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2020,0.073,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2021,0.053,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2021,0.197,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2022,0.009,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2022,-0.063,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2023,-7.066,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2023,-17.189,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2024,-1.161,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2024,8.195,EUR m,S6,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2025,1.048,EUR m,S3b,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H2 2025,0.013,EUR m,S2,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+other_income_expense,H1 2026,-0.548,EUR m,S3,derived: EBIT + D&A - (net revenue - opex); matches the reported line from 2023
+amortization_and_depreciation,H1 2019,10.338,EUR m,S6,
+amortization_and_depreciation,H2 2019,11.988,EUR m,S6,
+amortization_and_depreciation,H1 2020,13.463,EUR m,S6,
+amortization_and_depreciation,H2 2020,15.104,EUR m,S6,
+amortization_and_depreciation,H1 2021,16.5,EUR m,S6,
+amortization_and_depreciation,H2 2021,18.511,EUR m,S6,
+amortization_and_depreciation,H1 2022,25.391,EUR m,S6,
+amortization_and_depreciation,H2 2022,38.222,EUR m,S6,
+amortization_and_depreciation,H1 2023,40.924,EUR m,S6,
+amortization_and_depreciation,H2 2023,44.529,EUR m,S6,
+amortization_and_depreciation,H1 2024,49.243,EUR m,S6,
+amortization_and_depreciation,H2 2024,55.221,EUR m,S6,
+amortization_and_depreciation,H1 2025,60.91,EUR m,S3b,
+amortization_and_depreciation,H2 2025,74.937,EUR m,S2,
+amortization_and_depreciation,H1 2026,77.196,EUR m,S3,
+ebit_reported,H1 2019,115.49,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H2 2019,162.555,EUR m,S6,income before net finance income and income taxes; restated in the letter one year later (S6)
+ebit_reported,H1 2020,152.259,EUR m,S6,income before net finance income and income taxes; restated in the letter one year later (S6)
+ebit_reported,H2 2020,221.654,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H1 2021,256.249,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H2 2021,338.732,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H1 2022,330.865,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H2 2022,333.81,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H1 2023,279.093,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H2 2023,378.489,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H1 2024,373.88,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H2 2024,513.964,EUR m,S6,income before net finance income and income taxes
+ebit_reported,H1 2025,482.784,EUR m,S3b,income before net finance income and income taxes
+ebit_reported,H2 2025,627.118,EUR m,S2,income before net finance income and income taxes
+ebit_reported,H1 2026,564.342,EUR m,S3,income before net finance income and income taxes
+finance_income,H1 2019,0.042,EUR m,S6,
+finance_income,H2 2019,0.292,EUR m,S6,
+finance_income,H1 2020,1.173,EUR m,S6,
+finance_income,H2 2020,0.161,EUR m,S6,
+finance_income,H1 2021,0.695,EUR m,S6,
+finance_income,H2 2021,0.344,EUR m,S6,
+finance_income,H1 2022,1.493,EUR m,S6,
+finance_income,H2 2022,27.83,EUR m,S6,
+finance_income,H1 2023,93.408,EUR m,S6,
+finance_income,H2 2023,152.993,EUR m,S6,
+finance_income,H1 2024,176.846,EUR m,S6,
+finance_income,H2 2024,172.929,EUR m,S6,
+finance_income,H1 2025,138.683,EUR m,S3b,
+finance_income,H2 2025,128.867,EUR m,S2,
+finance_income,H1 2026,143.229,EUR m,S3,
+finance_expense,H1 2019,2.334,EUR m,S6,
+finance_expense,H2 2019,2.299,EUR m,S6,
+finance_expense,H1 2020,3.797,EUR m,S6,
+finance_expense,H2 2020,5.609,EUR m,S6,
+finance_expense,H1 2021,6.052,EUR m,S6,
+finance_expense,H2 2021,6.736,EUR m,S6,
+finance_expense,H1 2022,8.772,EUR m,S6,
+finance_expense,H2 2022,3.191,EUR m,S6,
+finance_expense,H1 2023,2.291,EUR m,S6,
+finance_expense,H2 2023,2.492,EUR m,S6,
+finance_expense,H1 2024,3.256,EUR m,S6,
+finance_expense,H2 2024,4.68,EUR m,S6,
+finance_expense,H1 2025,3.081,EUR m,S3b,
+finance_expense,H2 2025,4.448,EUR m,S2,
+finance_expense,H1 2026,4.313,EUR m,S3,
+other_financial_results,H1 2019,1.704,EUR m,S6,
+other_financial_results,H2 2019,2.856,EUR m,S6,
+other_financial_results,H1 2020,-25.602,EUR m,S6,
+other_financial_results,H2 2020,-17.059,EUR m,S6,
+other_financial_results,H1 2021,5.046,EUR m,S6,
+other_financial_results,H2 2021,-7.431,EUR m,S6,
+other_financial_results,H1 2022,36.043,EUR m,S6,
+other_financial_results,H2 2022,1.861,EUR m,S6,
+other_financial_results,H1 2023,2.808,EUR m,S6,
+other_financial_results,H2 2023,40.601,EUR m,S6,
+other_financial_results,H1 2024,-5.899,EUR m,S6,
+other_financial_results,H2 2024,2.946,EUR m,S6,
+other_financial_results,H1 2025,15.089,EUR m,S3b,
+other_financial_results,H2 2025,8.971,EUR m,S2,
+other_financial_results,H1 2026,16.748,EUR m,S3,
+pbt_reported,H1 2019,114.902,EUR m,S6,
+pbt_reported,H2 2019,163.404,EUR m,S6,restated in the letter one year later (S6)
+pbt_reported,H1 2020,124.033,EUR m,S6,restated in the letter one year later (S6)
+pbt_reported,H2 2020,199.147,EUR m,S6,
+pbt_reported,H1 2021,255.938,EUR m,S6,
+pbt_reported,H2 2021,324.909,EUR m,S6,
+pbt_reported,H1 2022,359.629,EUR m,S6,
+pbt_reported,H2 2022,360.31,EUR m,S6,
+pbt_reported,H1 2023,373.018,EUR m,S6,
+pbt_reported,H2 2023,569.591,EUR m,S6,
+pbt_reported,H1 2024,541.571,EUR m,S6,
+pbt_reported,H2 2024,685.159,EUR m,S6,
+pbt_reported,H1 2025,633.475,EUR m,S3b,
+pbt_reported,H2 2025,760.508,EUR m,S2,
+pbt_reported,H1 2026,720.006,EUR m,S3,
+income_taxes,H1 2019,22.388,EUR m,S6,
+income_taxes,H2 2019,34.957,EUR m,S6,restated in the letter one year later (S6)
+income_taxes,H1 2020,26.134,EUR m,S6,restated in the letter one year later (S6)
+income_taxes,H2 2020,36.027,EUR m,S6,
+income_taxes,H1 2021,51.105,EUR m,S6,
+income_taxes,H2 2021,60.025,EUR m,S6,
+income_taxes,H1 2022,77.492,EUR m,S6,
+income_taxes,H2 2022,78.308,EUR m,S6,
+income_taxes,H1 2023,90.845,EUR m,S6,
+income_taxes,H2 2023,153.442,EUR m,S6,
+income_taxes,H1 2024,131.957,EUR m,S6,
+income_taxes,H2 2024,169.61,EUR m,S6,
+income_taxes,H1 2025,152.512,EUR m,S3b,
+income_taxes,H2 2025,178.945,EUR m,S2,
+income_taxes,H1 2026,175.943,EUR m,S3,
+capex_cash,H1 2019,8.204,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2019,11.755,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2020,6.263,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2020,15.629,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2021,21.73,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2021,32.616,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2022,39.97,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2022,59.128,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2023,56.095,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2023,13.648,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2024,42.29,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2024,58.959,EUR m,S6,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2025,47.255,EUR m,S3b,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H2 2025,78.538,EUR m,S2,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+capex_cash,H1 2026,69.444,EUR m,S3,purchases of plant and equipment + capitalised intangibles (cash flow; includes POS rental terminals)
+operating_cash_flow,H1 2019,136.824,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H2 2019,392.631,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H1 2020,339.506,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H2 2020,677.141,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H1 2021,610.32,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H2 2021,1209.826,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H1 2022,1010.667,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H2 2022,1010.491,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H1 2023,-51.367,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H2 2023,1921.406,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H1 2024,509.518,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H2 2024,1195.257,EUR m,S6,includes swings in merchant balances
+operating_cash_flow,H1 2025,2661.812,EUR m,S3b,includes swings in merchant balances
+operating_cash_flow,H2 2025,-1631.389,EUR m,S2,includes swings in merchant balances
+operating_cash_flow,H1 2026,2280.929,EUR m,S3,includes swings in merchant balances
+fte_period_end,H1 2019,987,people,S6,
+fte_period_end,H2 2019,1182,people,S6,
+fte_period_end,H1 2020,1448,people,S6,
+fte_period_end,H2 2020,1747,people,S6,
+fte_period_end,H1 2021,1954,people,S6,
+fte_period_end,H2 2021,2180,people,S6,
+fte_period_end,H1 2022,2575,people,S6,
+fte_period_end,H2 2022,3332,people,S6,
+fte_period_end,H1 2023,3883,people,S6,
+fte_period_end,H2 2023,4196,people,S6,
+fte_period_end,H1 2024,4233,people,S6,
+fte_period_end,H2 2024,4345,people,S6,
+fte_period_end,H1 2025,4568,people,S3b,
+fte_period_end,H2 2025,4771,people,S2,
+fte_period_end,H1 2026,5020,people,S3,
+cash_total,H1 2019,1337.687,EUR m,S6,
+cash_total,H2 2019,1745.388,EUR m,S6,
+cash_total,H1 2020,2080.368,EUR m,S6,
+cash_total,H2 2020,2737.486,EUR m,S6,
+cash_total,H1 2021,3344.906,EUR m,S6,
+cash_total,H2 2021,4616.094,EUR m,S6,
+cash_total,H1 2022,5584.075,EUR m,S6,
+cash_total,H2 2022,6522.345,EUR m,S6,
+cash_total,H1 2023,6411.624,EUR m,S6,
+cash_total,H2 2023,8306.982,EUR m,S6,
+cash_total,H1 2024,8735.272,EUR m,S6,
+cash_total,H2 2024,9965.03,EUR m,S6,
+cash_total,H1 2025,12520.708,EUR m,S3b,
+cash_total,H2 2025,10797.401,EUR m,S2,
+cash_total,H1 2026,12392.812,EUR m,S3,
+payables_to_merchants_and_fis,H1 2019,1229.178,EUR m,S6,
+payables_to_merchants_and_fis,H2 2019,1459.226,EUR m,S6,
+payables_to_merchants_and_fis,H1 2020,1905.678,EUR m,S6,
+payables_to_merchants_and_fis,H2 2020,2588.863,EUR m,S6,
+payables_to_merchants_and_fis,H1 2021,2797.545,EUR m,S6,
+payables_to_merchants_and_fis,H2 2021,3608.531,EUR m,S6,
+payables_to_merchants_and_fis,H1 2022,4168.84,EUR m,S6,
+payables_to_merchants_and_fis,H2 2022,4795.804,EUR m,S6,
+payables_to_merchants_and_fis,H1 2023,4487.36,EUR m,S6,
+payables_to_merchants_and_fis,H2 2023,5953.563,EUR m,S6,
+payables_to_merchants_and_fis,H1 2024,6024.817,EUR m,S6,
+payables_to_merchants_and_fis,H2 2024,6684.721,EUR m,S6,
+payables_to_merchants_and_fis,H1 2025,8734.555,EUR m,S3b,
+payables_to_merchants_and_fis,H2 2025,6371.815,EUR m,S2,
+payables_to_merchants_and_fis,H1 2026,8097.373,EUR m,S3,
+receivables_from_merchants_and_fis,H1 2019,361.254,EUR m,S6,
+receivables_from_merchants_and_fis,H2 2019,443.333,EUR m,S6,
+receivables_from_merchants_and_fis,H1 2020,581.608,EUR m,S6,
+receivables_from_merchants_and_fis,H2 2020,883.939,EUR m,S6,
+receivables_from_merchants_and_fis,H1 2021,705.511,EUR m,S6,
+receivables_from_merchants_and_fis,H2 2021,633.249,EUR m,S6,
+receivables_from_merchants_and_fis,H1 2022,358.13,EUR m,S6,
+receivables_from_merchants_and_fis,H2 2022,369.104,EUR m,S6,
+receivables_from_merchants_and_fis,H1 2023,422.475,EUR m,S6,
+receivables_from_merchants_and_fis,H2 2023,490.052,EUR m,S6,
+receivables_from_merchants_and_fis,H1 2024,549.79,EUR m,S6,
+receivables_from_merchants_and_fis,H2 2024,658.854,EUR m,S6,
+receivables_from_merchants_and_fis,H1 2025,616.992,EUR m,S3b,
+receivables_from_merchants_and_fis,H2 2025,561.683,EUR m,S2,
+receivables_from_merchants_and_fis,H1 2026,602.813,EUR m,S3,
+take_rate_reported,H1 2024,14.7,bps,S3b,
+take_rate_reported,H2 2024,16.2,bps,S3b,
+take_rate_reported,H1 2025,16.8,bps,S3b,
+take_rate_reported,H2 2025,17.1,bps,S2,
+take_rate_reported,H1 2026,16.2,bps,S3,
