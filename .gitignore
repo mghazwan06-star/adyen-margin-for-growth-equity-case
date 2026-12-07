@@ -5,3 +5,6 @@ __pycache__/
 .venv/
 # Raw filings are large; list them in sources.md instead
 data/raw/*.pdf
+
+# Private working tracker (kept locally, not published)
+PROGRESS.md
