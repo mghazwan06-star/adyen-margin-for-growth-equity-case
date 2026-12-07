@@ -67,58 +67,57 @@ html, body {{ background: #fff }}
 body {{ font-family: {SANS}; color: {INK}; -webkit-print-color-adjust: exact; print-color-adjust: exact;
   font-variant-numeric: lining-nums tabular-nums }}
 .page {{ width: {W_PAGE}px; height: {H_PAGE}px; position: relative; overflow: hidden; page-break-after: always; background: #fff }}
-.topline {{ position: absolute; left: 0; right: 0; top: 0; height: 5px; background: {HOUSE} }}
+.topline {{ display: none }}
 .hdr {{ position: absolute; left: {M_L}px; right: {M_R}px; top: 22px; display: flex; justify-content: space-between;
-  align-items: baseline; font-size: 8.6px; color: {INK2}; letter-spacing: .25px; padding-bottom: 6px; border-bottom: .8px solid {RULE} }}
-.hdr b {{ color: {HOUSE}; font-weight: 700; letter-spacing: .4px }}
+  align-items: baseline; font-size: 8.6px; color: {INK2}; padding-bottom: 6px; border-bottom: .9px solid {INK} }}
+.hdr b {{ color: {INK}; font-weight: 700 }}
 .body {{ position: absolute; left: {M_L}px; right: {M_R}px; top: 58px; bottom: 58px; overflow: hidden }}
 .ftr {{ position: absolute; left: {M_L}px; right: {M_R}px; bottom: 24px; display: flex; justify-content: space-between;
-  font-size: 7.6px; color: {GREY}; border-top: .8px solid {RULE}; padding-top: 6px }}
-.ftr .pg {{ color: {HOUSE}; font-weight: 700; font-size: 8.6px }}
+  font-size: 7.6px; color: {GREY}; border-top: .6px solid {RULE}; padding-top: 6px }}
+.ftr .pg {{ color: {INK}; font-size: 8.6px }}
 
-.sec {{ font-size: 8.4px; font-weight: 700; color: {TEAL}; letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 5px }}
-h1 {{ font-size: 20.5px; line-height: 1.22; color: {HOUSE}; font-weight: 700; letter-spacing: -.25px; margin-bottom: 9px }}
+.sec {{ font-size: 9.4px; font-weight: 400; color: {INK2}; margin-bottom: 4px }}
+h1 {{ font-size: 20.5px; line-height: 1.22; color: {INK}; font-weight: 700; letter-spacing: -.25px; margin-bottom: 9px }}
 h3 {{ font-size: 11.2px; color: {HOUSE}; font-weight: 700; margin: 14px 0 5px; letter-spacing: -.05px }}
 h3:first-child {{ margin-top: 0 }}
-.stand {{ font-family: {SERIF}; font-size: 11.8px; line-height: 1.52; color: {INK}; margin-bottom: 16px; font-weight: 700 }}
+.stand {{ font-family: {SERIF}; font-size: 11.8px; line-height: 1.5; color: {INK2}; margin-bottom: 16px; font-style: italic }}
 .prose {{ font-family: {SERIF}; font-size: 10.5px; line-height: 1.6; color: {INK}; hyphens: auto; -webkit-hyphens: auto; text-align: left }}
 .prose p {{ margin-bottom: 9px }}
 .prose p:last-child {{ margin-bottom: 0 }}
-.prose b {{ font-family: {SANS}; font-size: 9.6px; color: {HOUSE}; font-weight: 700 }}
+.prose b {{ color: {INK}; font-weight: 700 }}
 .prose ul {{ margin: 0 0 7px 14px }} .prose li {{ margin-bottom: 4px }}
 .cols2 {{ column-count: 2; column-gap: 24px }}
 .cols2 p {{ break-inside: avoid-column }}
 .row {{ display: grid; gap: 0 24px; align-items: start }}
 .gap {{ height: 24px }} .gap-s {{ height: 12px }} .gap-l {{ height: 32px }}
 
-.ex {{ border-top: 1.6px solid {HOUSE}; padding-top: 6px; min-width: 0 }}
-.ex .et {{ font-size: 9.6px; font-weight: 700; color: {HOUSE}; line-height: 1.3 }}
-.ex .et span {{ color: {TEAL} }}
+.ex {{ border-top: .9px solid {INK}; padding-top: 6px; min-width: 0 }}
+.ex .et {{ font-size: 9.6px; font-weight: 700; color: {INK}; line-height: 1.3 }}
+.ex .et span {{ color: {INK2}; font-weight: 400 }}
 .ex .es {{ font-size: 8.2px; color: {INK2}; margin: 2px 0 9px; line-height: 1.3 }}
-.ex .src {{ font-size: 7.4px; color: {GREY}; margin-top: 7px; line-height: 1.35; font-style: italic }}
+.ex .src {{ font-size: 7.4px; color: {GREY}; margin-top: 6px; line-height: 1.35 }}
 .ex svg {{ display: block; overflow: visible }}
 
-.take {{ background: {TINT}; border-left: 3px solid {TEAL}; padding: 11px 14px; font-size: 9.4px; line-height: 1.55; color: {INK} }}
-.take .tt {{ font-size: 8px; font-weight: 700; color: {TEAL}; letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 4px }}
-.take ul {{ margin-left: 13px }} .take li {{ margin-bottom: 3px }}
-.take.br {{ background: {BRONZE_L}; border-left-color: {BRONZE} }} .take.br .tt {{ color: {BRONZE} }}
-.take.rd {{ background: #F7E6E2; border-left-color: {RED} }} .take.rd .tt {{ color: {RED} }}
+.take {{ border-top: .6px solid {RULE}; padding: 7px 0 0; font-size: 9.2px; line-height: 1.5; color: {INK} }}
+.take .tt {{ font-size: 9.2px; font-weight: 700; color: {INK}; margin-bottom: 3px }}
+.take ul {{ margin-left: 12px }} .take li {{ margin-bottom: 3px }}
+.take.side {{ border-top: none; border-left: .9px solid {INK}; padding: 0 0 0 12px }}
 .rule-box {{ border: .8px solid {RULE}; padding: 8px 11px; font-size: 9px; line-height: 1.45 }}
 
 table.t {{ width: 100%; border-collapse: collapse; font-size: 8.7px; line-height: 1.28 }}
-table.t th {{ font-weight: 700; color: {HOUSE}; text-align: right; padding: 4px 5px 4px; border-bottom: 1.2px solid {HOUSE};
+table.t th {{ font-weight: 700; color: {INK}; text-align: right; padding: 4px 5px 4px; border-bottom: .9px solid {INK};
   white-space: nowrap; vertical-align: bottom }}
 table.t td {{ padding: 4.6px 5px; text-align: right; border-bottom: .6px solid {GRID}; white-space: nowrap; vertical-align: top }}
 table.t th:first-child, table.t td:first-child {{ text-align: left; padding-left: 0 }}
 table.t th:last-child, table.t td:last-child {{ padding-right: 0 }}
 table.t td.w, table.t th.w {{ white-space: normal; text-align: left }}
 table.t tr.tot td {{ font-weight: 700; border-top: .9px solid {INK}; border-bottom: .9px solid {INK} }}
-table.t tr.sub td {{ font-weight: 700; color: {HOUSE}; padding-top: 7px; border-bottom: .6px solid {RULE} }}
+table.t tr.sub td {{ font-weight: 700; color: {INK}; padding-top: 7px; border-bottom: .6px solid {RULE} }}
 table.t tr.hl td {{ background: {TINT}; font-weight: 700 }}
 table.t tr.it td:first-child {{ padding-left: 10px; color: {INK2} }}
 table.t tr.it td {{ color: {INK2} }}
 table.t td.est, table.t th.est {{ background: #F4F7F8 }}
-table.t th.est {{ color: {TEAL} }}
+table.t th.est {{ color: {INK2} }}
 table.t td.neg {{ color: {RED} }}
 table.t td.pos {{ color: {TEAL} }}
 table.t.lg {{ font-size: 9.2px }} table.t.lg td {{ padding: 5.4px 5px }}
@@ -131,13 +130,13 @@ PAGES = []
 
 
 def frame(body, page_no, left_hdr="Adyen N.V. (ADYEN NA)", right_hdr=None, top=None):
-    rh = right_hdr or f"Equity research · Initiation of coverage · {DATE}"
+    rh = right_hdr or f"Initiation of coverage, {DATE}"
     lead = top if top is not None else (f'<div class="topline"></div>'
                                         f'<div class="hdr"><div><b>{left_hdr}</b></div><div>{rh}</div></div>')
     return (f'<section class="page">{lead}'
             f'<div class="body">{body}</div>'
-            f'<div class="ftr"><div>Muhammad Ghazwan · Independent equity research · Not investment advice. '
-            f'See the disclosures and limits at the end of this report.</div><div class="pg">{page_no}</div></div></section>')
+            f'<div class="ftr"><div>Independent student research by Muhammad Ghazwan. Not investment advice; '
+            f'see the disclosures on the last page.</div><div class="pg">{page_no}</div></div></section>')
 
 
 def page(body):

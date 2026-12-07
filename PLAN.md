@@ -34,7 +34,7 @@ The first version grew past what one person can rebuild by hand and defend line 
 | One reverse DCF, solved with Goal Seek | One solve (growth) plus one break-even WACC, instead of ten solve blocks | Tornado chart, take-rate × volume grid, exit-multiple cross-check |
 | Bear, base, bull scenarios and a probability-weighted target | Scenario switch on the Assumptions tab (`CHOOSE`) | Separate DCF for the interest on merchants' money (now one line in the main DCF) |
 | Comparables as a cross-check | Break-even test for tiering on the central case | Break-even by merchant size band |
-| The February call | Report of 20 pages and about 60 exhibits (from 36 and 101) | Sensitivity tab, "Findings & actions" tab (now on the Cover) |
+| The February call | Report of 19 pages and 57 exhibits (from 36 and 101) | Sensitivity tab, "Findings & actions" tab (now on the Cover) |
 
 ## Results first: the six findings
 
@@ -57,7 +57,7 @@ The thresholds (±5 points, 60%, 50%) are judgement, set before the data. If one
 | --- | --- | --- |
 | Excel model | `01-model/` | 15 tabs: Cover, Assumptions, History, Yield bridge, Costs, Pricing break-even, Forecast, WACC, DCF, Reverse DCF, Scenarios, Comps, February call, Checks, Sources. Live formulas; three solved values pasted with a check each; Checks tab must read OK |
 | Independent check | `01-model/check/` | `dcf_check.py` rebuilds the forecast and DCF in plain Python and solves the three pasted values |
-| Equity research report | `02-note/` | 20 pages, answer first; every number from the model |
+| Equity research report | `report/` | 19 pages, answer first; every number from the model |
 | Earnings call | `03-earnings-call/` | `preview.md` locked before results (never edited after) and `reaction.md` |
 | README and method | root, `appendix/` | Results table, read-by-role, tab map; one method note |
 
@@ -79,8 +79,9 @@ The thresholds (±5 points, 60%, 50%) are judgement, set before the data. If one
 | When | Output |
 | --- | --- |
 | 7 Dec | Facts verified; Phases 1–4 built (first version) |
-| 8–14 Dec | Scope cut: model rebuilt (15 tabs), report shrunk, repo docs rewritten |
-| 15 Dec–5 Feb | Learn and rebuild each tab by hand; interview practice on every number |
+| 8 Dec | Scope cut: model rebuilt (15 tabs), report shrunk, repo docs rewritten |
+| 9 Dec–25 Jan | Learn and rebuild each tab by hand; interview practice on every number |
+| 26 Jan–5 Feb | Workbook checked in Excel; consensus recorded; preview drafted |
 | **~6 Feb** | **Preview locked and committed. Not edited afterwards.** |
 | 11 Feb | Adyen H2 2026 results and 2027 objectives |
 | By 13 Feb | Reaction note, model update, CV line finalised |

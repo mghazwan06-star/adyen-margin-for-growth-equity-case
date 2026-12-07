@@ -1,15 +1,39 @@
 # Adyen: has it traded margin for growth, and is that already in the price?
 
-**An equity research and payments unit-economics case on Adyen** · Muhammad Ghazwan, BSc Economics and Business Economics (Finance), University of Amsterdam · Dec 2026 to Feb 2027 · *Independent student project, not affiliated with Adyen, not investment advice.*
+Equity research on Adyen N.V. by Muhammad Ghazwan, BSc Economics and Business Economics (Finance), University of Amsterdam. December 2026 to February 2027. *Independent student project; not affiliated with Adyen and not investment advice.*
 
-**The answer (7 Dec 2026):** At €848, Adyen's price assumes processed volume grows **9.4% a year to 2031**, against **18.0%** in our base case. On the rule set before the data, that makes it a **Buy**, with a **€1,084 target (+28%)**. 84% of the take-rate fall happened inside segments (volume tiering), and the tiers pay at **6.3%** extra volume per basis point given up, against **16.7%** existing-merchant growth. Half the 2026 margin cut is recurring. Our FY2026 forecasts go on the record before Adyen reports on 11 February 2027.
+<table>
+<tr>
+<td width="44%" valign="top">
+<a href="report/adyen-equity-research.pdf"><img src="report/pages/cover.png" alt="Cover page of the Adyen equity research report"></a>
+</td>
+<td valign="top">
 
-| Read | What it is |
-| --- | --- |
-| **[Equity research report (PDF, 20 pages)](02-note/adyen-equity-research.pdf)** | The showcase: rating, six findings, valuation, risks, recommendations |
-| **[Excel model](01-model/adyen-model.xlsx)** | 15 tabs, live formulas, a Checks tab that must read OK |
-| [Method](appendix/method.md) | How every number is built, step by step |
-| [FY2026 preview](03-earnings-call/preview.md) · [reaction](03-earnings-call/reaction.md) | The call, locked before results and scored after |
+### Buy, target price €1,084 (+28%)
+
+At €848 (7 Dec 2026) the share price assumes Adyen's processed volume grows **9.4% a year to 2031**. Our base case is **18.0%**, and volume grew 24% in H1 2026.
+
+- **Take rate:** 84% of the fall came from volume tiering within segments, and the tiers pay for themselves: 6.3% extra volume repays each basis point, while existing merchants grew 16.7%.
+- **Margin:** 53% of the 2026 margin cut is recurring cost, so we model 53% by 2031, not 55%.
+- **Interest:** a fifth of pre-tax profit is interest on merchants' money, forecast on its own line.
+
+**[Read the report (PDF, 19 pages)](report/adyen-equity-research.pdf)**
+
+[Excel model](01-model/adyen-model.xlsx) · [Method](appendix/method.md) · [FY2026 preview](03-earnings-call/preview.md)
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="33%"><a href="report/adyen-equity-research.pdf"><img src="report/pages/summary.png" alt="Investment summary page"></a><br><sub>Investment summary</sub></td>
+<td width="33%"><a href="report/adyen-equity-research.pdf"><img src="report/pages/thesis-1.png" alt="Reverse DCF page"></a><br><sub>What the price implies (reverse DCF)</sub></td>
+<td width="33%"><a href="report/adyen-equity-research.pdf"><img src="report/pages/dcf.png" alt="DCF page"></a><br><sub>DCF and the WACC × growth grid</sub></td>
+</tr>
+</table>
+
+Our FY2026 forecasts are locked before Adyen reports on 11 February 2027 and scored against the actuals afterwards.
 
 ## What I found, and what to do about it
 
@@ -71,7 +95,7 @@ Blue = input, black = formula, yellow = our estimate, green = key output. Three 
 
 | You are | Read | Time |
 | --- | --- | --- |
-| Equity research, banking, corporate finance | Report pages 1–3 → Thesis pages → model (Cover, Forecast, DCF, Reverse DCF) | 15 min |
+| Equity research, banking, corporate finance | Report pages 1–3, then the thesis pages → model (Cover, Forecast, DCF, Reverse DCF) | 15 min |
 | Fintech strategy | Report: Thesis 2/3 (take rate, tiering) and Recommendations → Yield bridge tab | 10 min |
 | Want to check the numbers | [Method](appendix/method.md) → Checks tab → `01-model/check/dcf_check.py` | 10 min |
 
@@ -80,7 +104,7 @@ Blue = input, black = formula, yellow = our estimate, green = key output. Three 
 | Folder | Contents |
 | --- | --- |
 | [`01-model/`](01-model/) | The Excel model, its builder ([`build/`](01-model/build/)) and independent checks ([`check/`](01-model/check/)) |
-| [`02-note/`](02-note/) | The equity research report (PDF) |
+| [`report/`](report/) | The equity research report (PDF) and page previews |
 | [`03-earnings-call/`](03-earnings-call/) | Preview locked before results; reaction after |
 | [`data/extracted/`](data/extracted/) | Figures extracted from Adyen's letters, peer data, weekly prices |
 | [`appendix/`](appendix/) | [Method](appendix/method.md) and the [Phase 0 fact check](appendix/phase-0-verification.md) |

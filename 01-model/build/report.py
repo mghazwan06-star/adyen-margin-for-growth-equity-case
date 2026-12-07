@@ -1,4 +1,4 @@
-"""Equity research report: 02-note/adyen-equity-research.pdf, built from the recalculated workbook.
+"""Equity research report: report/adyen-equity-research.pdf, built from the recalculated workbook.
 
     python3 01-model/build/report.py <values.json> [--png <dir>] [--audit]
 
@@ -22,7 +22,7 @@ from report_kit import *  # noqa: E402,F401,F403
 import report_kit as K  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "02-note"
+OUT = ROOT / "report"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 CELLS = json.loads((Path(__file__).parent / "cells.json").read_text())
 
@@ -97,7 +97,7 @@ def p_front(g):
     mark("front")
     yrs = ["FY26E", "FY27E", "FY28E", "FY29E", "FY30E", "FY31E"]
     b, pr = fc(5)[1:], rv(8)
-    ch = line_chart(430, 206, yrs, [
+    ch = line_chart(430, 250, yrs, [
         {"ys": b, "c": HOUSE, "w": 2.2, "dots": [5], "end": f"Our base: {p(g['cb'])} a year"},
         {"ys": pr, "c": BRONZE, "w": 2.2, "dots": [5], "end": f"Price-implied: {p(g['ci'])}"}],
         1500, 4500, [1500, 2500, 3500, 4500], lambda v: f"{v:,.0f}", right=128, shade=(b, pr, BRONZE_L))
@@ -110,33 +110,31 @@ def p_front(g):
           (("EBITDA", n(eb[0]), n(eb[1]), n(eb[2])), ""),
           (("  margin", p(fc(11)[0]), p(fc(11)[1]), p(fc(11)[2])), "it"),
           (("EV / EBITDA (x)", f"{ev / eb[0]:.1f}", f"{ev / eb[1]:.1f}", f"{ev / eb[2]:.1f}"), "")]
+    lab = f'font-size:9.4px;font-weight:700;color:{INK};margin:0 0 2px'
     side = (
-        f'<div style="background:{HOUSE};color:#fff;padding:11px 12px 10px">'
-        f'<div style="font-size:7.6px;letter-spacing:1.4px;color:#B9D3D8;font-weight:700">RATING</div>'
-        f'<div style="font-size:30px;font-weight:700;line-height:1.05;margin:2px 0 7px">{esc(g["rating"]).upper()}</div>'
-        f'<div style="display:grid;grid-template-columns:1fr auto;row-gap:4px;font-size:9px">'
-        f'<div style="color:#B9D3D8">Price target</div><div style="font-weight:700">{e(g["target"])}</div>'
-        f'<div style="color:#B9D3D8">Share price, 7 Dec 2026</div><div style="font-weight:700">{e(g["price"], 2)}</div>'
-        f'<div style="color:#B9D3D8">Upside to target</div><div style="font-weight:700">{p(g["up"], 1, True)}</div>'
-        f'<div style="color:#B9D3D8">Base-case DCF</div><div style="font-weight:700">{e(g["vps"])}</div></div></div>'
+        f'<div style="border-top:3px solid {HOUSE};padding-top:8px">'
+        f'<div style="font-size:9px;color:{INK2}">Rating</div>'
+        f'<div style="font-size:28px;font-weight:700;color:{HOUSE};line-height:1.1;margin:1px 0 8px">{esc(g["rating"])}</div>' +
+        table(None, [(("Target price", f"<b>{e(g['target'])}</b>"), ""), ((f"Share price, {DATE[:5].strip()}", e(g["price"], 2)), ""),
+                     (("Upside to target", p(g["up"], 1, True)), ""), (("Base-case DCF", e(g["vps"])), "")]) + "</div>"
         + gap("s") +
-        f'<div class="sec" style="margin-bottom:2px">Stock data</div>' +
+        f'<div style="{lab}">Stock data</div>' +
         table(None, [(("Ticker", "ADYEN NA"), ""), (("Market cap", f"€{g['mcap'] / 1000:,.1f}bn"), ""),
                      (("EV, own-cash basis", f"€{ev / 1000:,.1f}bn"), ""),
                      (("Own cash, pro forma", f"€{g['own_cash'] / 1000:,.1f}bn"), ""),
                      (("Diluted shares", f"{g['shares']:,.1f}m"), ""),
                      (("52-week range", "€772 – €1,485"), ""), (("Change, 1 year", "−37%"), ""),
                      (("Beta (5y weekly, adj.)", f"{N('w_beta'):.2f}"), "")]) + gap("s") +
-        f'<div class="sec" style="margin-bottom:2px">Key figures (€ m)</div>' +
+        f'<div style="{lab}">Key figures (€ m)</div>' +
         table(["", "FY25A", "FY26E", "FY27E"], kf, est_from=2) + gap("s") +
-        f'<div class="sec" style="margin-bottom:2px">Value per share</div>' +
+        f'<div style="{lab}">Value per share</div>' +
         table(None, [(("Bear (30%)", e(g["bear"])), ""), (("Base (50%)", e(g["base"])), ""),
-                     (("Bull (20%)", e(g["bull"])), ""), (("Weighted = target", e(g["target"])), "hl")]) + gap("s") +
-        f'<div style="font-size:8.2px;line-height:1.45;color:{INK2};border-top:.8px solid {RULE};padding-top:7px">'
-        f'<b style="color:{HOUSE}">Muhammad Ghazwan</b><br>Independent equity research<br>BSc Economics and Business Economics '
-        f'(Finance), University of Amsterdam<br><span style="color:{TEAL}">Model, data and method:</span><br>{REPO}</div>')
+                     (("Bull (20%)", e(g["bull"])), ""), (("Weighted = target", e(g["target"])), "tot")]) + gap("s") +
+        f'<div style="font-size:8.2px;line-height:1.45;color:{INK2};border-top:.6px solid {RULE};padding-top:7px">'
+        f'<b style="color:{INK}">Muhammad Ghazwan</b><br>BSc Economics and Business Economics (Finance), University of '
+        f'Amsterdam<br>Model, data and method: {REPO}</div>')
     main = (
-        f'<h1 style="font-size:23px;margin-bottom:10px">Priced for a slowdown that Adyen\'s own numbers do not show</h1>'
+        f'<h1 style="font-size:24px;line-height:1.2;color:{INK};margin-bottom:10px">Priced for a slowdown that Adyen\'s own numbers do not show</h1>'
         f'<div class="stand">At {e(g["price"])} the market needs Adyen\'s processed volume to grow only {p(g["ci"])} a year to 2031. '
         f'Volume grew {p(S("History", "P55"), 0)} in H1 2026 and 30% in Q3. We initiate at {esc(g["rating"])} with a '
         f'{e(g["target"])} target price ({p(g["up"], 0, True)}).</div>' +
@@ -146,40 +144,26 @@ def p_front(g):
             f"{abs(g['gap']) * 100:.1f} points. We required 5 before looking at the data. Our bear case, in which tiering "
             f"and costs go wrong together, is worth {e(g['bear'])}, {p(g['bear'] / g['price'] - 1, 0, True)} against the price.",
             f"<b>The take rate falls because the tiers work.</b> {p(g['f2'], 0)} of the last year's fall happened inside "
-            f"segments: large merchants moving into cheaper volume tiers. Each basis point given up needs {p(g['be'])} more "
+            f"segments, as large merchants moved into cheaper volume tiers. Each basis point given up needs {p(g['be'])} more "
             f"volume to pay for itself; existing merchants grew {p(g['egr'])}.",
-            f"<b>Half the margin cut is here to stay.</b> {p(g['f4'], 0)} of the fall from 52.7% to 50% is recurring cost, "
-            f"mostly non-staff spend up 31%. We model a return to 53% by 2031, not the withdrawn objective of above 55%.",
+            f"<b>About half the margin cut is here to stay.</b> {p(g['f4'], 0)} of the fall from 52.7% to 50% is recurring cost, "
+            f"mostly non-staff spending, which rose 31%. We model a return to 53% by 2031, not the withdrawn objective of above 55%.",
             f"<b>A fifth of profit is interest.</b> Interest on merchants' money was {p(g['fi'])} of H1 2026 pre-tax profit. "
             f"We forecast it on its own line and count only Adyen's own cash in the bridge, not the €12.4bn total.",
-            f"<b>Valuation and catalyst.</b> FCFF DCF at a {p(g['wacc'])} WACC gives {e(g['vps'])}; weighting bear, base and "
-            f"bull 30/50/20 gives our {e(g['target'])} target. Our base case is worth the price only at a {p(g['flip'])} WACC. "
-            f"Adyen sets its 2027 objectives on 11 February 2027; we publish our FY2026 forecasts before then.") +
-        gap("s") +
+            f"<b>Valuation and catalyst.</b> An FCFF DCF at a {p(g['wacc'])} WACC gives {e(g['vps'])}; weighting the bear, base and "
+            f"bull cases 30/50/20 gives our {e(g['target'])} target. Our base case is worth only the current price at a {p(g['flip'])} WACC. "
+            f"Adyen sets its 2027 objectives on 11 February 2027, and we publish our FY2026 forecasts before then.") +
+        gap() +
         ex("The price needs volume to grow at half our base-case pace", "Processed volume, € bn, FY2026E–FY2031E",
            ch, "Forecast and Reverse DCF tabs, adyen-model.xlsx. FY2026E is common to both paths."))
-    band = (f'<div style="position:absolute;left:0;right:0;top:0;height:156px;background:{HOUSE}"></div>'
-            f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:34px;color:#fff;display:flex;justify-content:space-between">'
-            f'<div><div style="font-size:8.4px;letter-spacing:2px;font-weight:700;color:#9CC4CC">EQUITY RESEARCH · '
-            f'INITIATION OF COVERAGE · PAYMENTS</div>'
-            f'<div style="font-size:36px;font-weight:700;letter-spacing:-.6px;margin-top:10px">Adyen N.V.</div>'
-            f'<div style="font-size:10.5px;color:#CFE2E5;margin-top:5px">Euronext Amsterdam: ADYEN · Payments infrastructure · Netherlands</div></div>'
-            f'<div style="text-align:right;font-size:9px;color:#CFE2E5;line-height:1.7;padding-top:2px">{DATE}<br>'
-            f'Price {e(g["price"], 2)} · Market cap €{g["mcap"] / 1000:,.1f}bn<br>'
-            f'<span style="color:#fff;font-weight:700;font-size:11px">{esc(g["rating"]).upper()} · Target {e(g["target"])}</span></div></div>')
-    cells = [("F1", p(g["ci"]), f"volume growth the price implies, vs our {p(g['cb'])}"),
-             ("F2", p(g["f2"], 0), "of the take-rate fall is tiering inside segments"),
-             ("F3", f"{N('be_x'):.1f}x", "existing-merchant growth over the tiering break-even"),
-             ("F4", p(g["f4"], 0), "of the 2026 margin cut is recurring cost"),
-             ("F5", p(g["fi"], 0), "of pre-tax profit is interest on merchants' money")]
-    strip = (f'<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px;border-top:1.6px solid {HOUSE};'
-             f'padding-top:9px">' + "".join(
-                 f'<div style="border-left:2px solid {TEAL};padding-left:8px"><div style="font-size:7.6px;font-weight:700;'
-                 f'letter-spacing:1.2px;color:{TEAL}">{a}</div><div style="font-size:19px;font-weight:700;color:{HOUSE};'
-                 f'margin:2px 0 3px">{b}</div><div style="font-size:8px;line-height:1.35;color:{INK2}">{c}</div></div>'
-                 for a, b, c in cells) + "</div>")
-    body = (f'<div style="height:124px"></div>' + row(f"<div>{main}</div>", f"<div>{side}</div>", cols="1fr 212px") +
-            gap() + strip)
+    band = (f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:30px;display:flex;justify-content:space-between;'
+            f'align-items:flex-end;padding-bottom:12px;border-bottom:2px solid {INK}">'
+            f'<div><div style="font-size:9.4px;color:{INK2}">Equity research | Payments | Initiation of coverage</div>'
+            f'<div style="font-size:34px;font-weight:700;color:{INK};letter-spacing:-.5px;margin-top:6px;line-height:1">Adyen N.V.</div>'
+            f'<div style="font-size:10px;color:{INK2};margin-top:6px">Euronext Amsterdam: ADYEN. Payments infrastructure, Netherlands</div></div>'
+            f'<div style="text-align:right;font-size:9.4px;color:{INK2};line-height:1.6">{DATE}<br>'
+            f'<span style="color:{INK};font-weight:700;font-size:11px">{esc(g["rating"])}, target price {e(g["target"])}</span></div></div>')
+    body = f'<div style="height:78px"></div>' + row(f"<div>{main}</div>", f"<div>{side}</div>", cols="1fr 206px")
     PAGES.append(K.frame(body, len(PAGES) + 1, top=band))
 
 
@@ -201,16 +185,16 @@ GLOSSARY = [
 
 def p_contents(g):
     mark("contents")
-    items = [("1", "Investment summary", "summary"), ("2", "Company: one platform, paid on every euro", "company"),
-             ("3", "Thesis 1/3 · The price implies too little growth (F1)", "f1"),
-             ("4", "Thesis 2/3 · The take rate is a pricing choice that pays (F2, F3)", "f2"),
-             ("5", "Thesis 3/3 · Half the margin cut is recurring (F4)", "f4"),
+    items = [("1", "Investment summary", "summary"), ("2", "Company", "company"),
+             ("3", "Thesis 1: the price implies too little growth (F1)", "f1"),
+             ("4", "Thesis 2: the take rate is a pricing choice that pays (F2, F3)", "f2"),
+             ("5", "Thesis 3: half the margin cut is recurring (F4)", "f4"),
              ("6", "Interest on merchants' money (F5)", "f5"), ("7", "Forecast and valuation", "forecast"),
              ("8", "Risks, catalysts and the February call (F6)", "risks"), ("9", "Recommendations", "reco"),
-             ("A", "Appendix: financials, model, method, sources", "appx")]
+             ("A", "Appendix: financials, model, sources, disclosures", "appx")]
     toc = "".join(f'<div style="display:grid;grid-template-columns:22px 1fr 24px;padding:5.2px 0;border-bottom:.6px solid {GRID};'
-                  f'font-size:9.6px"><div style="color:{TEAL};font-weight:700">{a}</div><div>{b}</div>'
-                  f'<div style="text-align:right;color:{HOUSE};font-weight:700">{SEC.get(k, "")}</div></div>' for a, b, k in items)
+                  f'font-size:9.6px"><div style="color:{INK2}">{a}</div><div>{b}</div>'
+                  f'<div style="text-align:right;color:{INK}">{SEC.get(k, "")}</div></div>' for a, b, k in items)
     how = prose(
         "<b>One question.</b> Adyen cut its 2026 margin guidance and withdrew its 2028 objective to spend on growth, and the "
         "shares fell 37% in a year. Has Adyen traded margin for growth, and is that already in the price?",
@@ -237,13 +221,13 @@ def p_contents(g):
           "<b>Pending</b>"), "")]
     sc_ = table(["", "Question", "Result", "Rule, set before the data", "Verdict"], rows, wrap=(1, 2, 3),
                 widths=["4%", "25%", "30%", "26%", "15%"], cls="lg")
-    body = (head("Contents", "Six findings, one model, and a rule for each set before the data") +
-            row(f'<div><div class="sec" style="color:{HOUSE}">Contents</div>{toc}</div>',
-                f'<div><div class="sec" style="color:{HOUSE}">How this report works</div>{how}</div>', cols="1fr 1fr") +
+    body = (head("Contents", "Contents and findings scorecard") +
+            row(f'<div><div class="sec" style="color:{INK};font-weight:700">Contents</div>{toc}</div>',
+                f'<div><div class="sec" style="color:{INK};font-weight:700">How this report works</div>{how}</div>', cols="1fr 1fr") +
             gap() +
             ex("Findings scorecard", "Each finding, its result and the decision rule written in the plan before the data",
                sc_, "Cover tab of adyen-model.xlsx; PLAN.md (decision rules, set 7 Dec 2026).") + gap("s") +
-            take("Three actions follow", [
+            take("Three actions", [
                 f"<b>Investors:</b> {esc(g['rating'])}, target {e(g['target'])}. The call turns Hold if the 2027 objectives imply "
                 f"volume growth below {p(N('rv_hold'))} a year.",
                 f"<b>Adyen, pricing:</b> keep the volume tiers; they cost about €{N('be_cost'):,.0f}m of net revenue a year "
@@ -282,9 +266,9 @@ def p_summary(g):
                    lambda v: f"{v * 100:.0f}%", highlight={7: TEAL})
     rest = (5 * g["base"] + 2 * g["bull"]) / 7
     pbear = (rest - g["price"]) / (rest - g["bear"])
-    body = (head("1 · Investment summary", "Three theses, four exhibits: none supports the slowdown the price assumes",
-                 "The take rate is falling for a reason that pays, the margin cut is half recurring, and a fifth of profit is "
-                 "interest we forecast on its own line. At the price, the market is paying for our bear case.") +
+    body = (head("Investment summary", "At €848 the market is pricing in close to our bear case",
+                 "The take rate is falling because of a pricing choice that pays for itself, about half of the margin cut is "
+                 "recurring, and a fifth of profit is interest, which we forecast on its own line.") +
             row(ex("The take rate falls 3–4% a year once one customer is removed", "bps, half-years", c1,
                    "Yield bridge tab; large-customer volume is our estimate (EST)."),
                 ex(f"Existing merchants grow {N('be_x'):.1f}x the tiering break-even", "Extra volume needed per 1 bp given "
@@ -336,7 +320,7 @@ def p_business(g):
     cx = fy(40)
     cagr_v = (vol[6] / vol[0]) ** (1 / 6) - 1
     cagr_r = (nr[6] / nr[0]) ** (1 / 6) - 1
-    body = (head("2 · Company", "One platform, paid a fee on every euro it processes",
+    body = (head("Company", "Adyen earns a small fee on a fast-growing volume of payments",
                  f"Adyen's revenue is processed volume times a take rate. Since FY2019 volume has compounded {p(cagr_v, 0)} a "
                  f"year and net revenue {p(cagr_r, 0)}: the take rate has drifted down as merchants grew, and margins have "
                  f"stayed around half of revenue.") +
@@ -390,7 +374,7 @@ def p_f1(g):
              (("Net revenue CAGR the price implies", p(N("rv_nr"))), "it"),
              (("WACC at which our base case is worth the price", p(g["flip"])), ""),
              (("  headroom over our WACC", pp(N("rv_head"))), "it")]
-    body = (head("Thesis 1/3 · What the price implies (F1)", f"{e(g['price'])} needs {p(g['ci'])} volume growth a year; we forecast {p(g['cb'])}",
+    body = (head("Thesis 1: what the price implies (F1)", f"The share price implies {p(g['ci'])} volume growth a year; we forecast {p(g['cb'])}",
                  f"A reverse DCF runs our valuation backwards: it holds the take-rate and margin paths and lets Goal Seek find "
                  f"the volume growth that makes value equal the price. The answer leaves net revenue growing about "
                  f"{p(N('rv_nr'), 0)} a year, the pace of a mature payments company.") +
@@ -407,10 +391,10 @@ def p_f1(g):
                       f"{(g['flip'] - N('rf')) / N('erp'):.2f}, above even the raw regression's {N('w_raw'):.2f}.")) + gap("l") +
             ex("Year by year: what the price assumes", "Price-implied growth fades 2 pts a year, the same shape as our base case",
                t2, "Forecast and Reverse DCF tabs.") + gap() +
-            take("F1 decision rule (set before the data)",
-                 f"Implied CAGR ≥5 points below our base case → Buy; within ±5 → Hold; ≥5 above → Sell. "
-                 f"<b>Result: {pp(g['gap'])} → {esc(g['rating'])}.</b> The call turns Hold if the price-implied path rises "
-                 f"above {p(N('rv_hold'))} a year, or if our base case falls to within 5 points of the price's.", "br"))
+            take("Decision rule for F1, set before the data",
+                 f"Buy if the implied growth is at least 5 points below our base case, Hold within 5 points, Sell if at least 5 above. "
+                 f"<b>Result: a gap of {pp(g['gap'])}, so {esc(g['rating'])}.</b> The call turns Hold if the price-implied path rises "
+                 f"above {p(N('rv_hold'))} a year, or if our base case falls to within 5 points of the price's."))
     page(body)
 
 
@@ -438,7 +422,7 @@ def p_f2(g):
           (("  of which currency (central case)", f"{S('Yield bridge', 'D29'):+.2f}", ""), "it"),
           (("  of which tiering and merchant mix", f"{S('Yield bridge', 'D30'):+.2f}", p(S('Yield bridge', 'D35'), 0)), "it"),
           (("Total change", f"{en - st:+.2f}", "100%"), "tot")]
-    body = (head("Thesis 2/3 · Why the take rate is falling (F2)", f"{p(share, 0)} of the fall happened inside segments: it is tiering",
+    body = (head("Thesis 2: why the take rate is falling (F2)", f"{p(share, 0)} of the take-rate fall came from lower prices within segments",
                  "The rise to 17.1 bps in 2024–25 was not pricing power: one very large customer that paid almost nothing shrank "
                  f"out of the mix. Without it the take rate falls steadily, and a bridge of the last year puts {p(share, 0)} of "
                  "the fall inside segments, where tiering works.") +
@@ -455,10 +439,10 @@ def p_f2(g):
                       "<b>Currency is not the answer.</b> Volume and revenue are both translated into euros, so exchange rates "
                       f"largely cancel in the ratio; even if none cancelled it would explain at most {S('Yield bridge', 'D36'):+.2f} bps. "
                       "Adyen's own explanation is 'expected volume tiering as enterprise merchants process at larger scale'."),
-                take("F2 decision rule (set before the data)",
-                     f"≥60% within segments → tiering as merchants scale: a pricing choice that keeps falling as they grow. "
-                     f"≥60% mix → structural. <b>Result: {p(share, 0)} within → tiering-driven.</b> We model the take rate "
-                     f"falling {p(N('dec'))} a year, to {fc(7)[6]:.1f} bps by 2031.", "br"), cols="1fr 250px"))
+                take("Decision rule for F2, set before the data",
+                     f"If at least 60% of the fall is within segments, it is tiering: a pricing choice that keeps falling as merchants grow. "
+                     f"If at least 60% is mix, it is structural. <b>Result: {p(share, 0)} within segments, so tiering-driven.</b> We model the take rate "
+                     f"falling {p(N('dec'))} a year, to {fc(7)[6]:.1f} bps by 2031."), cols="1fr 250px"))
     page(body)
 
 
@@ -497,7 +481,7 @@ def p_f3(g):
             (("Revenue given up per year (€ m)", n(N("be_cost"))), "hl"),
             (("  as % of FY2026E net revenue", p(N("be_pct"))), "it"),
             (("Value of 0.1 bp less give-up (€ m a year)", n(N("be_01"), 1)), "")]
-    body = (head("Thesis 2/3 · Does volume tiering pay? (F3)", f"Each basis point given up needs {p(be)} more volume; existing merchants grew {p(gr)}",
+    body = (head("Thesis 2: does volume tiering pay? (F3)", f"Each basis point given up needs {p(be)} more volume; existing merchants grew {p(gr)}",
                  "Tiering is a bet that a lower price wins more of a merchant's volume. It pays if that volume grows faster than "
                  f"the price falls. At Adyen's take rate the hurdle is low, and existing merchants clear it {N('be_x'):.1f} times over.") +
             ex("The break-even curve: extra volume needed to repay 1 bp of price", "% extra volume against the starting take "
@@ -510,10 +494,10 @@ def p_f3(g):
                 prose(f"<b>The arithmetic.</b> If the take rate falls by Δ from t, revenue is unchanged only if volume rises by "
                       f"Δ ÷ (t − Δ). At {T0:.2f} bps a 1 bp cut needs {p(be)}. The lower the rate, the more each basis point "
                       f"costs; below about {fl:.0f} bps one more basis point needs more volume than merchants add.")) + gap() +
-            take("F3 decision rule (set before the data)",
-                 f"Existing-merchant volume growth above the break-even per bp → keep the tiers; below → tighten them. "
-                 f"<b>Result: {p(gr)} against {p(be)} → keep.</b> The caveat: some of that growth would come without any "
-                 f"discount, so the test shows the tiers can pay, not that every tier does. Do not tier below ~{fl:.0f} bps.", "br"))
+            take("Decision rule for F3, set before the data",
+                 f"If existing merchants grow faster than the break-even per basis point, keep the tiers; if slower, tighten them. "
+                 f"<b>Result: {p(gr)} against {p(be)}, so keep them.</b> The caveat: some of that growth would come without any "
+                 f"discount, so the test shows the tiers can pay, not that every tier does. Do not tier below ~{fl:.0f} bps."))
     page(body)
 
 
@@ -547,7 +531,7 @@ def p_f4(g):
                      "hl" if r == 57 else ""))
     rows.append((("Other opex % of net revenue", *[p(hist(61)[i], 1) for i in range(10, 15)]), ""))
     t1 = table(["Growth y/y", "H1 2024", "H2 2024", "H1 2025", "H2 2025", "H1 2026"], rows, cls="lg")
-    body = (head("Thesis 3/3 · Where the margin went (F4)", f"{p(g['f4'], 0)} of the 2026 margin cut is recurring cost",
+    body = (head("Thesis 3: where the margin went (F4)", f"{p(g['f4'], 0)} of the 2026 margin cut is recurring cost",
                  f"The EBITDA margin falls from {p(st)} in FY2025 to the guided 50.0% in FY2026. Cost per euro processed is "
                  "still falling; what changed is that each euro earns less, and non-staff spend accelerated. Acquisitions and "
                  "deal costs explain the rest.") +
@@ -564,10 +548,10 @@ def p_f4(g):
                   "does not depend on our estimates; only its split does (Q4 revenue growth and the H2 staff/other split). At "
                   "53% recurring against a 50% threshold the verdict is borderline: if the acquisitions cost more than about "
                   "1.1 points instead of Adyen's 'about 1', it flips to recoverable.", cls="cols2") + gap() +
-            take("F4 decision rule (set before the data)",
-                 "Recurring costs >50% of the fall → margin risk: lower the long-run margin. One-off or acquired-led → "
-                 f"recoverable. <b>Result: {p(g['f4'], 0)} recurring → margin risk (borderline).</b> Our base case returns to "
-                 f"{p(N('m31'), 0)} by 2031, not the withdrawn 'above 55%'.", "br"))
+            take("Decision rule for F4, set before the data",
+                 "If recurring costs explain more than half of the fall, it is a margin risk and the long-run margin comes down; if "
+                 f"one-off or acquired costs lead, it is recoverable. <b>Result: {p(g['f4'], 0)} recurring, so margin risk (borderline).</b> Our base case returns to "
+                 f"{p(N('m31'), 0)} by 2031, not the withdrawn 'above 55%'."))
     page(body)
 
 
@@ -599,7 +583,7 @@ def p_f5(g):
           (("Float interest after tax, FY2027E (€ m)", n(fc(27)[2])), "hl"),
           (("  share of PV of 2026–31 cash flows", p(g["f5"])), "it"),
           (("Pre-tax profit lost per 1 pt rate cut (€ m a year)", n(S("History", "P67"))), "")]
-    body = (head("6 · Interest on merchants' money (F5)", "A fifth of pre-tax profit is interest, and it sits below EBITDA",
+    body = (head("Interest on merchants' money (F5)", "Interest on merchants' money is a fifth of pre-tax profit",
                  f"Finance income on cash at banks was {p(g['fi'])} of pre-tax profit in H1 2026 and a third at its 2024 peak. "
                  "It is earned on all €12.4bn of cash, including the €7.5bn that belongs to merchants. We forecast it on its "
                  "own line, with its own yield, and count only Adyen's own cash in the valuation.") +
@@ -651,7 +635,7 @@ def p_forecast(g):
         (("Cash flow valued", "", *[n(v) for v in fc(28)[1:]]), "hl")]
     t2 = table(["€ m unless stated", *YF], rows, est_from=2, cls="lg")
     q4vol = fc(5)[1] - S("History", "P7") - N("q3_26")
-    body = (head("7 · Forecast", "Volume × take rate, then margin: one company-level forecast",
+    body = (head("Forecast", f"Volume growth fades from {p(N('g27'), 0)} to {p(N('g27') - .08, 0)} a year and the margin recovers to {p(N('m31'), 0)} by 2031",
                  f"Volume grows from €{fc(5)[0] / 1000:,.2f}tn in FY2025 to €{fc(5)[6] / 1000:,.2f}tn in FY2031 "
                  f"({p(g['cb'])} a year from FY2026), while the take rate falls to {fc(7)[6]:.1f} bps. Net revenue grows from "
                  f"€{fc(9)[0] / 1000:,.1f}bn to €{fc(9)[6] / 1000:,.1f}bn and EBITDA from €{fc(12)[0] / 1000:,.1f}bn to "
@@ -717,7 +701,7 @@ def p_wacc_dcf(g):
             (("Years from 30 Jun 2026 (mid-period)", *R(16, lambda v: f"{v:.2f}")), "it"),
             (("Discount factor", *R(17, lambda v: f"{v:.3f}")), "it"), (("Present value", *R(18)), "hl")]
     t1 = table(["€ m", "H2 2026E", "FY27E", "FY28E", "FY29E", "FY30E", "FY31E"], rows, est_from=1, cls="lg")
-    body = (head("7 · Valuation", f"Discount rate {p(g['wacc'], 2)}; DCF cash flows to 2031",
+    body = (head("Valuation", f"We discount at {p(g['wacc'], 2)}, from a regressed beta of {N('w_beta'):.2f}",
                  f"Adyen has no financial debt, so the WACC is the cost of equity: {p(N('w_rf'), 2)} plus {N('w_beta'):.2f} × "
                  f"{p(N('w_erp'), 1)}. Beta is regressed in the workbook with Excel's SLOPE on five years of weekly returns. "
                  f"Cash flows run from 1 July 2026, the day after the last balance sheet.") +
@@ -762,7 +746,7 @@ def p_dcf(g):
     grid = heat_table([p(S("DCF", f"{c}{g0 - 1}")) for c in "CDEFG"], [p(S("DCF", f"B{g0 + i}"), 2) for i in range(5)],
                       vals, g["price"], (2, 2), "terminal growth", "WACC")
     below = sum(1 for r_ in vals for v in r_ if v < g["price"])
-    body = (head("7 · Valuation", f"DCF: {e(g['vps'])} per share in the base case",
+    body = (head("Valuation", f"The base-case DCF gives {e(g['vps'])} per share",
                  f"Enterprise value is the present value of cash flows plus a terminal value, which is {p(B('d_tvpct'), 0)} of the "
                  f"total at an implied {B('d_tvx'):.1f}x FY2031 EBITDA. Only Adyen's own cash enters the bridge.") +
             row(ex("From cash flows to equity value", "€ bn", wf, "DCF tab."),
@@ -827,7 +811,7 @@ def p_scen(g):
                      [{"ys": vals, "c": HOUSE, "w": 2.2, "dots": [3], "lab_at": {3: (f"Our 30%: {e(g['target'])}", 6, -8, "start")}}],
                      lo, hi, list(range(lo, hi + 1, 100 if hi - lo <= 600 else 200)), lambda v: f"€{v:,.0f}",
                      show=[0, 2, 4, 6, 8, 10], left=40, refs=[(g["price"], f"Price {e(g['price'])}", BRONZE, "left")])
-    body = (head("7 · Valuation", f"Scenarios and target: {e(g['target'])}, with the bear case weighted above the bull",
+    body = (head("Valuation", f"Weighting three scenarios gives a {e(g['target'])} target price",
                  f"Three named stories move volume, take rate, margin and capex together, each run through the whole model with "
                  f"the switch on the Assumptions tab. Bear {e(g['bear'])}, base {e(g['base'])}, bull {e(g['bull'])}; weighted "
                  f"30/50/20 they give our target, {p(g['up'], 0, True)} from the price.") +
@@ -843,7 +827,7 @@ def p_scen(g):
                 f"For {e(g['price'])} to be fair, the bear story needs about {p(N('sc_be'), 0)} probability. We give it 30%, more "
                 f"than the bull, because F2 and F4 point that way.",
                 f"The peer multiple gives {e(N('cp_val'))}: what Adyen is worth if it stopped growing today. It is a floor, not a "
-                "value (next page)."], "br"))
+                "value (next page)."]))
     page(body)
 
 
@@ -890,7 +874,7 @@ def p_comps(g):
            (("  vs the share price", p(N("cp_vs"), 0, True)), "it"),
            (("Adyen's own multiple (own-cash EV)", f"{N('cp_ady'):.1f}x"), ""),
            (("Terminal value in our DCF ÷ FY2031E EBITDA", f"{N('d_tvx'):.1f}x"), "")]
-    body = (head("7 · Valuation", "Comparables: twice the peer multiple, and the only one still growing fast",
+    body = (head("Valuation", "Adyen trades at twice the peer EV/EBITDA multiple, with much faster growth",
                  "The listed payment peers are mature acquirers and wallets, several levered or restructuring. None combines "
                  "Adyen's growth, net cash and single platform, so multiples are a cross-check, not the valuation.") +
             ex("Payment peers, last twelve months", "Local currency; Adyen on our own-cash basis", t1,
@@ -938,7 +922,7 @@ def p_risks(g):
              (("Existing-merchant growth (if disclosed)", f"Toward the {p(g['be'])} break-even → tighten tiers", "F3"), ""),
              (("2027 EBITDA margin objective", "Back above 52% → F4 was a one-off; below 50% → bear", "F4"), "")]
     t4 = table(["What to watch", "What would change our view", ""], watch, wrap=(1,), widths=["36%", "56%", "8%"], cls="lg")
-    body = (head("8 · Risks, catalysts and the February call (F6)", "The risks are the drivers the price already worries about",
+    body = (head("Risks, catalysts and the February call (F6)", "The main risks are deeper tiering, slower volume and rising costs",
                  "The first three risks run together in our bear case, which is worth close to the price. On 11 February Adyen "
                  "reports H2 2026 and sets its 2027 objectives; our FY2026 forecasts go on the record first.") +
             ex("Key risks", "Each tested in the model or stated as outside it", t1, "Scenarios, DCF and History tabs.") + gap("l") +
@@ -946,9 +930,9 @@ def p_risks(g):
                 ex("The February call: forecasts to be scored", "Consensus (secondary) added on the lock date; actuals on 11 Feb",
                    t3, "February call tab.")) + gap("l") +
             ex("What we will watch on the day", "Each line maps to a finding", t4, "This report.") + gap() +
-            row(take("F6 decision rule (set before the data)",
-                     "Beat consensus on at least two of the four metrics → our edge is shown. Otherwise, report where the model "
-                     "was wrong and fix it. Either way, the scorecard is published.", "br"),
+            row(take("Decision rule for F6, set before the data",
+                     "If we beat consensus on at least two of the four metrics, the model shows an edge. Otherwise, report where the model "
+                     "was wrong and fix it. Either way, the scorecard is published."),
                 take("What we did not model", ["Interchange or scheme-fee regulation (net revenue is after these).",
                                                "Loss of a top-ten merchant (concentration is not disclosed).",
                                                "Returns on the acquisitions."], "rd")))
@@ -958,7 +942,7 @@ def p_risks(g):
 def p_reco(g):
     mark("reco")
     blocks = [
-        ("1", "For investors", f"{esc(g['rating']).upper()} · target {e(g['target'])} · {p(g['up'], 0, True)}",
+        ("1", "For investors", f"{esc(g['rating'])}, target price {e(g['target'])} ({p(g['up'], 0, True)})",
          [f"The price assumes {p(g['ci'])} volume growth a year to 2031; Adyen grew {p(S('History', 'P55'), 0)} in H1 2026 and "
           f"30% in Q3. Our base case is {p(g['cb'])}, and even our bear case grows {p(S('Scenarios', 'B10'))} a year.",
           "The target is scenario-weighted and already carries a 30% bear case."],
@@ -982,16 +966,16 @@ def p_reco(g):
          "F4")]
     out = ""
     for k, who, head_, why, mind, ev in blocks:
-        out += (f'<div style="display:grid;grid-template-columns:34px 1fr;gap:14px;padding:12px 0 14px;border-top:1.6px solid {HOUSE}">'
-                f'<div style="font-size:28px;font-weight:700;color:{TEAL};line-height:1">{k}</div><div>'
+        out += (f'<div style="display:grid;grid-template-columns:34px 1fr;gap:14px;padding:12px 0 14px;border-top:.9px solid {INK}">'
+                f'<div style="font-size:22px;font-weight:700;color:{HOUSE};line-height:1">{k}</div><div>'
                 f'<div class="sec" style="margin-bottom:2px">{who}</div>'
-                f'<div style="font-size:14px;font-weight:700;color:{HOUSE};margin-bottom:7px">{head_}</div>' +
+                f'<div style="font-size:14px;font-weight:700;color:{INK};margin-bottom:7px">{head_}</div>' +
                 row(prose("<ul>" + "".join(f"<li>{x}</li>" for x in why) + "</ul>"),
-                    take("What would change our mind", mind, "br") +
+                    take("What would change our mind", mind, "side") +
                     f'<div class="small" style="margin-top:6px">Evidence: {ev}</div>', cols="1fr 210px") + "</div></div>")
-    body = (head("9 · Recommendations", "Three actions, each with the number that would reverse it",
-                 "The market prices Adyen for a slowdown its own numbers do not show yet. The findings point to a rating for "
-                 "investors and to two decisions for management, on pricing and on cost.") + out + gap("s") +
+    body = (head("Recommendations", "Buy the shares; Adyen should keep its volume tiers and hold cost growth",
+                 "The findings lead to a rating for investors and to two decisions for management, one on pricing and one on cost. "
+                 "Each comes with the number that would change it.") + out + gap("s") +
             ex("Each action in numbers", "The number behind each action, its benchmark and what is at stake",
                table(["Action", "Our number", "Benchmark", "At stake"], [
                    ((f"<b>Investors:</b> {esc(g['rating'])}", f"Price implies {p(g['ci'])} volume growth a year",
@@ -1046,7 +1030,7 @@ def p_appx_pl(g):
            (("Capex ÷ D&A (x)", *[f"{cx[i] / da[i]:.1f}" for i in range(13)]), ""),
            (("Effective tax rate", *[p(t) for t in tax], *bl), ""),
            (("Net income margin", *[p(v) for v in ni], *bl), "")]
-    body = (head("Appendix A1", "Income statement, FY2019A–FY2025A and base-case projections",
+    body = (head("Appendix 1", "Income statement, FY2019A–FY2025A and base-case projections",
                  "Actuals are the sum of Adyen's two half-year reports (H2 2019 and H1 2020 restated). Projections are the base "
                  "case; below EBIT the model forecasts only the interest on the float, so tax and net income are not projected.") +
             ex("Income statement", "€ m unless stated; shaded columns forecast", t1,
@@ -1077,7 +1061,7 @@ def p_appx_cash(g):
           (("− Acquisition consideration still to pay (Talon.One, Orb)", n(g["own_cash"] - S("History", "P48"))), ""),
           (("Own cash, pro forma (Adyen: about €4.6bn)", n(g["own_cash"])), "tot"),
           (("− Lease liabilities", n(-g["leases"])), "")]
-    body = (head("Appendix A2", "Cash: why reported cash flow is not used",
+    body = (head("Appendix 2", "Cash: why reported cash flow is not used",
                  "Reported operating cash flow swings with merchant balances in transit, so it can be several times net income in "
                  "a strong half. The DCF builds free cash flow from EBIT instead, and the bridge uses only own cash.") +
             ex("Reported operating cash flow against a clean proxy", "€ m, financial years", t2,
@@ -1106,50 +1090,19 @@ TAB_MAP = [("Cover", "Rating, target, the six findings, tab map"), ("Assumptions
 
 
 def p_appx_model(g):
-    t1 = table(["Tab", "What it does"], [((f"<b>{a}</b>", b), "") for a, b in TAB_MAP], wrap=(1,), widths=["30%", "70%"])
     checks = [(S("Checks", f"A{r}"), S("Checks", f"B{r}")) for r in range(5, 17) if S("Checks", f"A{r}")]
-    ck = table(["Check", "Result"], [((f'<span style="white-space:normal">{esc(a)}</span>', f'<b style="color:{TEAL}">{b}</b>'), "")
-                                     for a, b in checks], wrap=(0,), widths=["88%", "12%"])
-    rules = [(("F1", "Volume CAGR the price implies vs base", "≥5 pts below → Buy; ±5 → Hold; ≥5 above → Sell"), ""),
-             (("F2", "Share of the take-rate fall within segments", "≥60% within → tiering; ≥60% mix → structural"), ""),
-             (("F3", "Existing-merchant growth vs break-even per bp", "Above → keep tiers; below → tighten"), ""),
-             (("F4", "Recurring share of the margin fall", ">50% → margin risk; otherwise recoverable"), ""),
-             (("F5", "Interest as share of pre-tax profit", "Material → own line; own cash only in the bridge"), ""),
-             (("F6", "FY2026 forecast error vs consensus", "Beat on ≥2 of 4 metrics → edge; else fix the model"), "")]
-    t3 = table(["", "Measure", "Rule (written 7 Dec 2026, before the data)"], rules, wrap=(1, 2), widths=["6%", "44%", "50%"])
-    lim = ["<b>Public data only:</b> no management access and no merchant-level data; tier schedules are not disclosed.",
-           "<b>Estimates are marked</b> (yellow in the model): the large customer's volume, existing merchants' share of the "
-           "base, Q4 2026, the H2 cost split, the forecast drivers and the scenario probabilities.",
-           "<b>The discount rate is the weak point:</b> the market explains only a quarter of Adyen's weekly moves.",
-           "<b>Secondary data is labelled:</b> peers, consensus, weekly prices, Bund yield and risk premium."]
-    body = (head("Appendix A3", "The model, the rules and the limits",
-                 "One workbook, built by a single script from the extracted data. Blue cells are inputs, black cells formulas, "
-                 "yellow cells our estimates. Three numbers are solved rather than calculated, as an analyst would with Goal Seek, "
-                 "and a check proves each still holds.") +
-            row(ex("Workbook map", "01-model/adyen-model.xlsx", t1, "Repository."),
-                ex("Checks", f"Overall: {N('chk')}", ck, "Checks tab.")) + gap("l") +
-            ex("Decision rules", "From PLAN.md; thresholds not changed after seeing the data", t3, "PLAN.md.") + gap("l") +
-            row(take("Checked twice", [
-                "<b>Independent rebuild:</b> 01-model/check/dcf_check.py rebuilds the forecast, WACC and DCF in plain Python "
-                "from the hard-coded inputs alone and solves the three pasted values.",
-                "<b>Formula engine:</b> 01-model/check/recalc_values.py recalculates every cell with an open-source engine; the "
-                "report reads its output."]),
-                take("Limits", lim, "rd")))
-    page(body)
-
-
-def p_appx_sources(g):
+    ck = table(["Check", "Result"], [((f'<span style="white-space:normal">{esc(a)}</span>', f"<b>{b}</b>"), "")
+                                     for a, b in checks], wrap=(0,), widths=["92%", "8%"])
     rows = []
     for ln in open(ROOT / "sources.md", encoding="utf-8"):
         if ln.startswith("| S"):
             pt = [x.strip() for x in ln.strip().strip("|").split("|")]
             if len(pt) >= 7:
                 what = re.sub(r"\*\*", "", pt[1])
-                what = what if len(what) <= 110 else what[:what.rfind(" ", 0, 108)] + " …"
+                what = what if len(what) <= 84 else what[:what.rfind(" ", 0, 82)] + " …"
                 kind = "Primary" if pt[5].lower().startswith("primary") else "Secondary"
-                rows.append(((f"<b>{pt[0]}</b>", esc(what), esc(pt[2].split(";")[0][:34]), pt[4][:11], kind), ""))
-    t1 = table(["ID", "What it supports", "Publisher", "Read", "Type"], rows, wrap=(1, 2),
-               widths=["5%", "57%", "18%", "10%", "10%"])
+                rows.append(((f"<b>{pt[0]}</b>", esc(what), esc(pt[2].split(";")[0][:30]), kind), ""))
+    t2 = table(["ID", "What it supports", "Publisher", "Type"], rows, wrap=(1, 2), widths=["5%", "62%", "21%", "12%"])
     txt = [
         "<b>About this report.</b> An independent student research project by Muhammad Ghazwan. It is not investment advice, "
         "not a recommendation to buy or sell any security, and not produced by or affiliated with Adyen N.V. or any financial "
@@ -1157,21 +1110,27 @@ def p_appx_sources(g):
         "<b>Rating and target.</b> The rating follows the F1 rule set before the data: Buy if the volume growth implied by the "
         "share price is at least 5 points below our base case; Hold within ±5; Sell if at least 5 above. The target price is "
         "the probability-weighted value of three scenarios on a twelve-month view.",
-        f"<b>Data and reproducibility.</b> Company figures are from Adyen's published letters, interim statements, business "
-        f"updates and investor calendar; market, peer and consensus data are secondary and dated. Prices are as at the close "
-        f"of {DATE}. The workbook, scripts, data and method are public at {REPO}."]
-    body = (head("Appendix A4", "Sources and disclosures",
-                 "Every figure traces to a source below or is marked as our estimate in the model. Full links and the date each "
-                 "was read are in sources.md in the repository.") +
-            ex("Source list", "Primary = Adyen's own documents; secondary = aggregators and third parties", t1, "sources.md.") +
-            gap("l") + f'<div class="sec" style="color:{HOUSE}">Disclosures</div>' + prose(*txt, cls="cols2"))
+        "<b>How the numbers are checked.</b> A separate Python script rebuilds the forecast, WACC and DCF from the inputs "
+        "alone and must match the workbook to the cent.",
+        "<b>Limits.</b> Public data only: no management access, no merchant-level data, and tier schedules are not disclosed. "
+        "Estimates are marked in the model (yellow). The beta is noisy: the market explains only a quarter of Adyen's weekly "
+        f"moves. Peer, consensus and market data are secondary and dated (close of {DATE}). Everything is public at {REPO}."]
+    body = (head("Appendix 3", "Checks, sources and disclosures",
+                 "Every figure traces to a source below or is marked as our estimate in the model. Full links and read dates "
+                 "are in sources.md.") +
+            ex("Checks", f"Overall: {N('chk')}. The tab map is in the repository README.", ck, "Checks tab.") + gap("s") +
+            ex("Sources", "Primary = Adyen's own documents; secondary = aggregators and third parties", t2, "sources.md.") +
+            gap("s") + f'<div class="sec" style="color:{INK};font-weight:700">Disclosures</div>' + prose(*txt, cls="cols2"))
     page(body)
 
 
 # ----------------------------------------------------------------------------------------------- build
 
+PREVIEW_PAGE = {"cover.png": 1, "summary.png": 3, "thesis-1.png": 5, "dcf.png": 12}
+PREVIEWS = {k: 1 for k in PREVIEW_PAGE}
+
 ORDER = [p_front, p_contents, p_summary, p_business, p_f1, p_f2, p_f3, p_f4, p_f5, p_forecast, p_wacc_dcf, p_dcf, p_scen,
-         p_comps, p_risks, p_reco, p_appx_pl, p_appx_cash, p_appx_model, p_appx_sources]
+         p_comps, p_risks, p_reco, p_appx_pl, p_appx_cash, p_appx_model]
 
 AUDIT_JS = r"""
 <script>
@@ -1235,15 +1194,22 @@ def build(values, png_dir=None, audit=False):
                 print(f"p{r['page']:02d} fill {r['fill']:3d}%{flag}", *r["issues"][:12], sep="\n      " if r["issues"] else "")
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", src.as_uri()],
                        check=True, capture_output=True)
-        if png_dir:
-            Path(png_dir).mkdir(parents=True, exist_ok=True)
+        shots = {f"page-{i:02d}.png": (Path(png_dir) if png_dir else None, 2) for i in range(1, len(PAGES) + 1)} if png_dir else {}
+        for name, k in PREVIEWS.items():            # README previews: report/pages/<name>.png
+            shots[name] = (OUT / "pages", k)
+        if shots:
             for i, pg in enumerate(PAGES, 1):
                 one = Path(tmp) / f"p{i:02d}.html"
                 one.write_text(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{pg}</body></html>',
                                encoding="utf-8")
-                subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-                                f"--window-size={W_PAGE},{H_PAGE}", f"--screenshot={Path(png_dir) / f'page-{i:02d}.png'}",
-                                one.as_uri()], check=True, capture_output=True)
+                for name, (d, scale) in shots.items():
+                    if d is None or (name.startswith("page-") and name != f"page-{i:02d}.png") or \
+                            (not name.startswith("page-") and PREVIEW_PAGE[name] != i):
+                        continue
+                    d.mkdir(parents=True, exist_ok=True)
+                    subprocess.run([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars",
+                                    f"--force-device-scale-factor={scale}", f"--window-size={W_PAGE},{H_PAGE}",
+                                    f"--screenshot={d / name}", one.as_uri()], check=True, capture_output=True)
     print(pdf.relative_to(ROOT), len(PAGES), "pages,", len(K.EXHIBITS), "exhibits")
 
 

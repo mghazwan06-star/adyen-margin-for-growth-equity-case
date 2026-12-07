@@ -19,5 +19,5 @@ python3 01-model/check/recalc_values.py values.json
 ```bash
 python3 01-model/build/build_model.py                       # workbook from data/extracted/, solved values pasted
 python3 01-model/check/recalc_values.py values.json         # recalculate every cell
-python3 01-model/build/report.py values.json                # 02-note/adyen-equity-research.pdf
+python3 01-model/build/report.py values.json                # report/adyen-equity-research.pdf
 ```
