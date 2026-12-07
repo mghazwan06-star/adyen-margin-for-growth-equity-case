@@ -378,6 +378,9 @@ def hbar_chart(w, rows, lo, hi, fmt, label_w=120, row_h=21, bar_h=12, refs=(), t
         for v in ticks:
             out += line(x(v), top - 3, x(v), top + len(rows) * row_h, GRID, .7)
             out += T(x(v), h - 3, (tfmt or fmt)(v), 7.6, INK2, "middle")
+    for v, txt, c in refs:                       # reference lines first, so value labels sit on top
+        out += line(x(v), top - 6, x(v), top + len(rows) * row_h + 2, c, 1.2, "4 3")
+        out += T(x(v), top - 9, txt, 7.6, c, "middle", 700)
     for i, r in enumerate(rows):
         lab, v, c = r[:3]
         bold = r[3] if len(r) > 3 else False
@@ -385,10 +388,8 @@ def hbar_chart(w, rows, lo, hi, fmt, label_w=120, row_h=21, bar_h=12, refs=(), t
         a, b = sorted((x(max(lo, 0) if lo <= 0 else lo), x(v)))
         out += rect(a, yy, b - a, bar_h, c)
         out += T(label_w - 7, yy + bar_h - 2.6, lab, 8.2, INK, "end", 700 if bold else 400)
-        out += T(b + 4, yy + bar_h - 2.6, fmt(v), 8, INK, "start", 700)
-    for v, txt, c in refs:
-        out += line(x(v), top - 6, x(v), top + len(rows) * row_h + 2, c, 1.2, "4 3")
-        out += T(x(v), top - 9, txt, 7.6, c, "middle", 700)
+        out += T(b + 4, yy + bar_h - 2.6, fmt(v), 8, INK, "start", 700,
+                 'stroke="#fff" stroke-width="3" paint-order="stroke"')
     return svg(w, h, out)
 
 

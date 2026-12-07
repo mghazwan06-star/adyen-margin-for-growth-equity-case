@@ -1,5 +1,7 @@
 # Equity research report
 
+← [Back to the project](../README.md)
+
 **[adyen-equity-research.pdf](adyen-equity-research.pdf)**: initiation of coverage, 7 December 2026. 19 pages.
 
 | Pages | Section |
@@ -13,4 +15,4 @@
 | 15–16 | Risks, catalysts and the February call (F6); recommendations |
 | 17–19 | Appendix: income statement, cash, checks, sources and disclosures |
 
-Every number is read from the recalculated workbook. The PDF and the page previews in [`pages/`](pages/) are built by [`01-model/build/report.py`](../01-model/build/report.py).
+Every number is read from the recalculated workbook. The PDF, the page previews in [`pages/`](pages/) and the exhibit images in [`exhibits/`](exhibits/) (used in the project README) are all built by [`01-model/build/report.py`](../01-model/build/report.py).

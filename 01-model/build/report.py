@@ -1126,6 +1126,56 @@ def p_appx_model(g):
 
 # ----------------------------------------------------------------------------------------------- build
 
+EXPORT = {                     # README exhibit images: report/exhibits/<name>.png, matched on the exhibit title
+    "f1-price-implied": "The gap between the price and our forecast",
+    "f2-take-rate-bridge": "What moved the take rate",
+    "f3-break-even": "The break-even curve",
+    "f4-margin-walk": "EBITDA margin walk, FY2025 to FY2026E",
+    "f5-interest": "Finance income as % of pre-tax profit",
+    "company-volume": "Processed volume has grown five-fold",
+    "valuation-scenarios": "Three stories, the target and the floor",
+    "dcf-grid": "Value per share by WACC and terminal growth",
+    "comps": "EV / EBITDA against growth",
+}
+
+RECT_JS = r"""
+<script>
+window.addEventListener('load', () => {
+  const out = [];
+  document.querySelectorAll('.page').forEach((pg, i) => {
+    const p = pg.getBoundingClientRect();
+    pg.querySelectorAll('.ex').forEach(ex => {
+      const r = ex.getBoundingClientRect();
+      out.push({page: i, title: ex.querySelector('.et').textContent, x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height});
+    });
+  });
+  const pre = document.createElement('pre'); pre.id = 'rects'; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+});
+</script>"""
+
+
+def export_exhibits(doc, pdf, tmp):
+    """Crop the EXPORT exhibits out of the PDF as PNGs (needs pymupdf; skipped if missing)."""
+    try:
+        import fitz
+    except ImportError:
+        print("pymupdf not installed: exhibit images not exported")
+        return
+    import html as H
+    a = Path(tmp) / "rects.html"
+    a.write_text(doc.replace("</body>", RECT_JS + "</body>"), encoding="utf-8")
+    dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--virtual-time-budget=4000", "--dump-dom", a.as_uri()],
+                         check=True, capture_output=True, text=True).stdout
+    rects = json.loads(H.unescape(re.search(r'<pre id="rects">(.*?)</pre>', dom, re.S).group(1)))
+    d, out = fitz.open(pdf), OUT / "exhibits"
+    out.mkdir(exist_ok=True)
+    k = 72 / 96                                    # CSS px -> PDF points
+    for name, title in EXPORT.items():
+        r = next(x for x in rects if title in x["title"])
+        clip = fitz.Rect((r["x"] - 10) * k, (r["y"] - 8) * k, (r["x"] + r["w"] + 10) * k, (r["y"] + r["h"] + 8) * k)
+        d[r["page"]].get_pixmap(dpi=200, clip=clip).save(out / f"{name}.png")
+
+
 PREVIEW_PAGE = {"cover.png": 1, "summary.png": 3, "thesis-1.png": 5, "dcf.png": 12}
 PREVIEWS = {k: 1 for k in PREVIEW_PAGE}
 
@@ -1194,6 +1244,7 @@ def build(values, png_dir=None, audit=False):
                 print(f"p{r['page']:02d} fill {r['fill']:3d}%{flag}", *r["issues"][:12], sep="\n      " if r["issues"] else "")
         subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", src.as_uri()],
                        check=True, capture_output=True)
+        export_exhibits(doc, pdf, tmp)
         shots = {f"page-{i:02d}.png": (Path(png_dir) if png_dir else None, 2) for i in range(1, len(PAGES) + 1)} if png_dir else {}
         for name, k in PREVIEWS.items():            # README previews: report/pages/<name>.png
             shots[name] = (OUT / "pages", k)
