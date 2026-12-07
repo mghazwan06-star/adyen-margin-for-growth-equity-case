@@ -91,6 +91,59 @@ def numbers():
     return g
 
 
+# ----------------------------------------------------------------------------------------------- 0 cover
+
+def logo_svg(width):
+    """Adyen's official logo (Wikimedia Commons, Adyen_Logo_2025.svg), cropped to the wordmark."""
+    src = (Path(__file__).parent / "assets" / "adyen-logo.svg").read_text()
+    paths = "".join(re.findall(r"<path[^>]*/>", src)).replace('class="st0"', 'fill="#00d16a"')
+    return (f'<svg width="{width}" height="{width * 44 / 136:.1f}" viewBox="36 26 136 44" '
+            f'xmlns="http://www.w3.org/2000/svg">{paths}</svg>')
+
+
+def p_cover(g):
+    mark("cover")
+    cell = lambda a, b, big=False: (f'<div style="padding:12px 0 10px;border-top:2px solid {INK}">'
+                                    f'<div style="font-size:9.4px;color:{INK2}">{a}</div>'
+                                    f'<div style="font-size:{22 if big else 19}px;font-weight:700;color:{HOUSE if big else INK};'
+                                    f'margin-top:3px">{b}</div></div>')
+    finds = [(f"The price implies {p(g['ci'])} volume growth a year to 2031; we forecast {p(g['cb'])}.", "Thesis 1, F1"),
+             (f"{p(g['f2'], 0)} of the take-rate fall is volume tiering, and the tiers pay back {N('be_x'):.1f} times.", "Thesis 2, F2–F3"),
+             (f"{p(g['f4'], 0)} of the 2026 margin cut is recurring; we model {p(N('m31'), 0)} by 2031, not 55%.", "Thesis 3, F4")]
+    keys = (f'<div style="margin-top:56px;font-size:9.4px;color:{INK2};margin-bottom:6px">Key findings</div>'
+            f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px">' + "".join(
+                f'<div style="border-top:.9px solid {INK};padding-top:9px;font-family:{SERIF};font-size:12.4px;line-height:1.45;'
+                f'color:{INK}">{t}<div style="font-family:{SANS};font-size:8.6px;color:{GREY};margin-top:6px">{w}</div></div>'
+                for t, w in finds) + "</div>")
+    strip = (f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0 22px">' +
+             cell("Rating", esc(g["rating"]), True) + cell("Target price", e(g["target"])) +
+             cell(f"Share price, {DATE}", e(g["price"], 2)) + cell("Upside to target", p(g["up"], 1, True)) + "</div>")
+    body = (
+        f'<section class="page">'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:40px;display:flex;justify-content:space-between;'
+        f'font-size:10px;color:{INK2};padding-bottom:10px;border-bottom:.9px solid {INK}">'
+        f'<div><b style="color:{INK}">Equity research</b> | Initiation of coverage | Payments</div><div>{DATE}</div></div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:200px;text-align:center">'
+        f'{logo_svg(300)}'
+        f'<div style="font-size:15px;color:{INK2};margin-top:30px">Adyen N.V. | Euronext Amsterdam: ADYEN | Payments infrastructure, Netherlands</div>'
+        f'</div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:470px">'
+        f'<div style="font-size:44px;font-weight:700;color:{INK};letter-spacing:-.8px;line-height:1.08">Margin for growth</div>'
+        f'<div style="font-family:{SERIF};font-size:19px;line-height:1.4;color:{INK2};margin:14px 0 34px;max-width:600px">'
+        f'Priced for a slowdown that Adyen\'s own numbers do not show</div>' + strip +
+        f'<div style="font-size:10px;color:{INK2};margin-top:10px">Base-case DCF {e(g["vps"])}; bear {e(g["bear"])}, '
+        f'bull {e(g["bull"])}; target weighted 30/50/20. Prices at the close of {DATE}.</div>' + keys + '</div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;bottom:46px;display:flex;justify-content:space-between;'
+        f'align-items:flex-end;border-top:.6px solid {RULE};padding-top:12px;font-size:9.6px;line-height:1.55;color:{INK2}">'
+        f'<div><b style="color:{INK};font-size:11px">Muhammad Ghazwan</b><br>Equity research analyst (independent)<br>'
+        f'BSc Economics and Business Economics (Finance), University of Amsterdam</div>'
+        f'<div style="text-align:right">Model, data and method<br>{REPO}</div></div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;bottom:22px;font-size:8px;color:{GREY}">'
+        f'Independent student research, not affiliated with Adyen N.V. Not investment advice; see the disclosures on the last page.</div>'
+        f'</section>')
+    PAGES.append(body)
+
+
 # ----------------------------------------------------------------------------------------------- 1 front page
 
 def p_front(g):
@@ -1115,11 +1168,10 @@ def p_appx_model(g):
         "<b>Limits.</b> Public data only: no management access, no merchant-level data, and tier schedules are not disclosed. "
         "Estimates are marked in the model (yellow). The beta is noisy: the market explains only a quarter of Adyen's weekly "
         f"moves. Peer, consensus and market data are secondary and dated (close of {DATE}). Everything is public at {REPO}."]
-    body = (head("Appendix 3", "Checks, sources and disclosures",
-                 "Every figure traces to a source below or is marked as our estimate in the model. Full links and read dates "
-                 "are in sources.md.") +
+    body = (head("Appendix 3", "Checks, sources and disclosures") +
             ex("Checks", f"Overall: {N('chk')}. The tab map is in the repository README.", ck, "Checks tab.") + gap("s") +
-            ex("Sources", "Primary = Adyen's own documents; secondary = aggregators and third parties", t2, "sources.md.") +
+            ex("Sources", "Primary = Adyen's own documents; secondary = aggregators and third parties. Full links and read dates "
+               "are in sources.md", t2, "sources.md.") +
             gap("s") + f'<div class="sec" style="color:{INK};font-weight:700">Disclosures</div>' + prose(*txt, cls="cols2"))
     page(body)
 
@@ -1176,10 +1228,10 @@ def export_exhibits(doc, pdf, tmp):
         d[r["page"]].get_pixmap(dpi=200, clip=clip).save(out / f"{name}.png")
 
 
-PREVIEW_PAGE = {"cover.png": 1, "summary.png": 3, "thesis-1.png": 5, "dcf.png": 12}
+PREVIEW_PAGE = {"cover.png": 1, "front.png": 2, "summary.png": 4, "thesis-1.png": 6, "dcf.png": 13}
 PREVIEWS = {k: 1 for k in PREVIEW_PAGE}
 
-ORDER = [p_front, p_contents, p_summary, p_business, p_f1, p_f2, p_f3, p_f4, p_f5, p_forecast, p_wacc_dcf, p_dcf, p_scen,
+ORDER = [p_cover, p_front, p_contents, p_summary, p_business, p_f1, p_f2, p_f3, p_f4, p_f5, p_forecast, p_wacc_dcf, p_dcf, p_scen,
          p_comps, p_risks, p_reco, p_appx_pl, p_appx_cash, p_appx_model]
 
 AUDIT_JS = r"""
@@ -1188,6 +1240,7 @@ window.addEventListener('load', () => {
   const out = [];
   document.querySelectorAll('.page').forEach((pg, i) => {
     const body = pg.querySelector('.body');
+    if (!body) { out.push({page: i + 1, fill: 100, issues: []}); return; }
     const r = body.getBoundingClientRect();
     let bottom = r.top;
     body.querySelectorAll('*').forEach(el => { const b = el.getBoundingClientRect(); if (b.height > 0 && b.bottom > bottom) bottom = b.bottom; });
