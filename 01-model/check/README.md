@@ -1,11 +1,23 @@
-# Independent DCF check
+# Checks
 
-[`dcf_check.py`](dcf_check.py) reads only the blue inputs on the Assumptions tab of `../adyen-model.xlsx` and the reported history, rebuilds the forecast, FCFF, terminal value, float income and equity bridge in plain Python (no Excel formulas), and prints the value per share. The model's DCF tab must match it (Checks tab, tolerance €0.01).
+Two independent ways to confirm the workbook's numbers.
+
+**[`dcf_check.py`](dcf_check.py)** rebuilds the valuation in plain Python. It reads only hard-coded numbers from `../adyen-model.xlsx`: the blue inputs on Assumptions and Scenarios, Adyen's reported figures on History, and the weekly prices on WACC. From those it recomputes the beta, WACC, forecast and DCF without any Excel formula. It also solves the three values the workbook stores rather than calculates (the price-implied growth, the break-even WACC and the scenario values). The model's value per share must match it to the cent (Checks tab).
 
 ```bash
 python3 01-model/check/dcf_check.py
 ```
 
-Also usable for sensitivities: `run(overrides={"Beta used": 1.67})`.
+**[`recalc_values.py`](recalc_values.py)** recalculates every formula in the workbook with an open-source engine (`pip install formulas`) and writes each cell's value to JSON. The report is built from that file, so every number in the PDF is the workbook's own.
 
-**Phase 4.** `python3 01-model/check/dcf_check.py --phase4` reproduces the reverse DCF (volume, take rate and margin solves, five discount-rate cases, fade cases, the flip point) and the three scenarios in plain Python; the Checks tab holds its implied CAGR and weighted value. `recalc_values.py` (needs `pip install formulas`) recalculates the whole workbook with an open-source formula engine and writes every cell value to JSON, so the workbook's own numbers can be compared with the script and charted without Excel.
+```bash
+python3 01-model/check/recalc_values.py values.json
+```
+
+## Rebuild everything
+
+```bash
+python3 01-model/build/build_model.py                       # workbook from data/extracted/, solved values pasted
+python3 01-model/check/recalc_values.py values.json         # recalculate every cell
+python3 01-model/build/report.py values.json                # 02-note/adyen-equity-research.pdf
+```

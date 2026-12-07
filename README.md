@@ -2,66 +2,96 @@
 
 **An equity research and payments unit-economics case on Adyen** · Muhammad Ghazwan, BSc Economics and Business Economics (Finance), University of Amsterdam · Dec 2026 to Feb 2027 · *Independent student project, not affiliated with Adyen, not investment advice.*
 
-> **Status: v1, in progress.** F1 to F5 are filled from the model (Phases 1–4); only F6 (the February call) is still a placeholder.
->
-> **Phase 0 done (7 Dec 2026):** every fact the project stands on was checked against Adyen's own documents; two widely repeated claims were rejected. See the [fact check](appendix/phase-0-verification.md).
->
-> **Phase 1 done (7 Dec 2026):** 15 half-years of Adyen's financials (H1 2019 to H1 2026) entered and reconciled; take-rate bridge, cost per € bn and margin walk built. See the [diagnosis](appendix/phase-1-diagnosis.md).
->
-> **Phase 2 done (7 Dec 2026):** break-even test of volume tiering built and checked two ways. See the [tiering note](appendix/phase-2-tiering.md).
->
-> **Phase 3 done (7 Dec 2026):** forecast, DCF and WACC built; an independent script reproduces the value per share. See the [valuation note](appendix/phase-3-valuation.md).
->
-> **Phase 4 done (7 Dec 2026):** reverse DCF, scenarios, sensitivities and comparables built; the price is solved for the growth it assumes. See the [implied-growth note](appendix/phase-4-implied-growth.md).
+**The answer (7 Dec 2026):** At €848, Adyen's price assumes processed volume grows **9.4% a year to 2031**, against **18.0%** in our base case. On the rule set before the data, that makes it a **Buy**, with a **€1,084 target (+28%)**. 84% of the take-rate fall happened inside segments (volume tiering), and the tiers pay at **6.3%** extra volume per basis point given up, against **16.7%** existing-merchant growth. Half the 2026 margin cut is recurring. Our FY2026 forecasts go on the record before Adyen reports on 11 February 2027.
 
-**The answer:** _Adyen's price assumes only X% volume growth a year to 2031, against Y% in my base case, so the shares are worth €Z (±W% vs today). A bps of the take-rate decline comes from volume tiering, which pays back at B% extra volume, so Adyen should [action]. I called FY2026 net revenue within C% of actual._ (filled only from the model)
+| Read | What it is |
+| --- | --- |
+| **[Equity research report (PDF, 20 pages)](02-note/adyen-equity-research.pdf)** | The showcase: rating, six findings, valuation, risks, recommendations |
+| **[Excel model](01-model/adyen-model.xlsx)** | 15 tabs, live formulas, a Checks tab that must read OK |
+| [Method](appendix/method.md) | How every number is built, step by step |
+| [FY2026 preview](03-earnings-call/preview.md) · [reaction](03-earnings-call/reaction.md) | The call, locked before results and scored after |
 
 ## What I found, and what to do about it
 
-| | Finding | Number | So what | Evidence |
-| --- | --- | --- | --- | --- |
-| **F1** | What today's price assumes | **8.8% volume CAGR to 2031** (≈5% net revenue growth) vs **18.7%** in my base case: **9.9 pp** of cushion. The price sits on my bear case (€833); base €1,178, probability-weighted €1,133 | **Buy** by the pre-set rule (≥5 pp). Holds in 4 of 5 discount-rate cases; flips to Hold only at a WACC of **10.7%** (beta ~1.78) vs 9.3% used. Rating and target finalised in Phase 5 | [Implied-growth note](appendix/phase-4-implied-growth.md) · Reverse DCF tab |
-| **F2** | Why the take rate fell (16.8 → 16.2 bps, H1 25 → H1 26) | **84% (−0.54 bps) within segments**, 16% (−0.10 bps) segment mix. Excluding one large customer, the take rate has fallen 3–4% a year since 2024 | **Tiering-driven:** model ~0.5 bps a year of decline, no recovery to 17 bps | [Diagnosis](appendix/phase-1-diagnosis.md#f2-the-take-rate-falls-about-0507-bps-a-year-and-the-202425-rise-hid-it) · Yield bridge tab |
-| **F3** | Does volume tiering pay? | **6.3% extra volume per bp** needed to break even vs **16.7%** existing-merchant growth (range 14–21%). Tiers give back **€41m a half-year (~€81m a year, 23% of gross growth)**; they must cause **≥23%** of that growth to pay | **Keep tiers**; no tiering below ~7 bps take rate; tighten first in Digital (needs 28%) | [Tiering note](appendix/phase-2-tiering.md) · Pricing break-even tab |
-| **F4** | Where the margin went (52.7% → 50.0%) | **1.4 of 2.7 pp (53%) recurring**, mostly other opex (+31% in H1 26); acquisitions 1.0 pp, deal costs 0.2 pp. Cost per € bn still falls; revenue per € bn falls faster | **Recurring-led: margin risk** (borderline: flips if acquisitions cost >1.1 pp) | [Diagnosis](appendix/phase-1-diagnosis.md#f4-costs-are-not-outgrowing-volume-they-are-outgrowing-revenue) · Costs tab |
-| **F5** | Profit from rates, not payments | **19.9% of H1 26 pre-tax profit is interest** (peak 33% in H1 24); **€116m** pre-tax lost per 1 pp rate cut; 18% of LTM net income; **11.2% of equity value** in the DCF | **Value separately**; EV on €4.9bn own cash, not €12.4bn (€7.5bn is merchants' money) | [Diagnosis](appendix/phase-1-diagnosis.md#f5-interest-is-a-fifth-of-profit-and-it-sits-below-ebitda) · History tab |
-| **F6** | The February call | _Net revenue within X% of actual vs consensus Y%_ | _Public scorecard; model fixed where wrong_ | [Preview](03-earnings-call/preview.md) · [Reaction](03-earnings-call/reaction.md) |
+Each finding is one number against a benchmark, with a decision rule written in [PLAN.md](PLAN.md) **before** the data came in.
 
-Each finding has a decision rule written **before** the data came in: see [PLAN.md](PLAN.md#results-first-what-the-project-must-find-out).
+| | Question | Number | Rule → result | Tab |
+| --- | --- | --- | --- | --- |
+| **F1** | What growth does the price imply? | **9.4%** volume CAGR FY2026–31 vs **18.0%** base (−8.6 pts) | ≥5 pts below base → **Buy** | Reverse DCF |
+| **F2** | Why is the take rate falling? | **84%** of the 0.64 bp fall is inside segments; 16% is mix | ≥60% within → **tiering-driven** | Yield bridge |
+| **F3** | Does volume tiering pay? | Break-even **6.3%** extra volume per bp vs **16.7%** existing-merchant growth (2.7x) | Growth above break-even → **keep the tiers** | Pricing break-even |
+| **F4** | Where did the margin go? | **53%** of the 52.7% → 50.0% fall is recurring cost | >50% recurring → **margin risk** (borderline) | Costs |
+| **F5** | How much profit is interest? | **19.9%** of H1 2026 pre-tax profit; €116m lost per 1 pt rate cut | Material → **own line, own cash only** | History, DCF |
+| **F6** | Can we call FY2026? | Forecasts locked before 11 Feb 2027 | Beat consensus on ≥2 of 4 → edge shown | February call |
+
+### Valuation at a glance
+
+| | Value per share | vs €848 |
+| --- | --- | --- |
+| Bear: tiering race to the bottom (30%) | €799 | −6% |
+| Base: growth with a pricing bill (50%) | €1,126 | +33% |
+| Bull: platform compounding (20%) | €1,405 | +66% |
+| **Target (probability-weighted)** | **€1,084** | **+28%** |
+| Peer median EV/EBITDA (a no-growth floor) | €471 | −44% |
+
+WACC 9.31% (CAPM, beta 1.45 regressed with `SLOPE` on five years of weekly returns). Our base case is worth the price only at an 11.8% WACC.
 
 ## Recommendations
 
-1. **Investors:** _rating, target, and the one number that would flip it._
-2. **Adyen, pricing:** _keep or tighten volume-tier thresholds, with the € m at stake._
-3. **Adyen, cost:** _the cost line to hold back and the margin it returns by 2028._
+1. **Investors: Buy, target €1,084.** The price needs half the growth Adyen is delivering, and even our bear case grows 12.7% a year. *Would change our mind:* 2027 objectives implying volume growth below 13% a year.
+2. **Adyen, pricing: keep the volume tiers, with a floor.** They cost about €81m of net revenue a year (2.8% of FY2026E) and pay back 2.7 times over; do not tier below about 7 bps. *Would change our mind:* existing-merchant growth falling toward 6%.
+3. **Adyen, cost: hold other operating expenses to net revenue growth.** They rose 31% in H1 2026 against revenue up 19%, and are the recurring core of the margin cut. *Would change our mind:* a 2027 margin objective back above 52%.
 
-Each states what would change my mind.
+## How the model works
 
-## How this connects to my other projects
+```
+History (15 half-years) ──► Yield bridge (F2) · Costs (F4) · Pricing break-even (F3)
+        │
+        ▼
+Assumptions ──► Forecast: volume × take rate → net revenue → EBITDA → FCFF + float interest
+                    │
+WACC (CAPM, SLOPE beta) ──► DCF ──► value per share ──► Scenarios ──► target
+                    │
+                    └──► Reverse DCF (Goal Seek) ──► F1 rating
+```
 
-Three projects look at European payments from three sides: the **user** ([Revolut](https://github.com/mghazwan06-star/revolut-investing-strategy-case)), the **company** (this one) and the **market** (Wero, upcoming). User behaviour drives volume; volume times the yield a company keeps drives value; the rules of the market decide both.
+| Tab | What it does |
+| --- | --- |
+| Cover | Rating, target, the six findings (live) and a clickable tab map |
+| Assumptions | Every input with its source; a scenario switch (1 = bear, 2 = base, 3 = bull) |
+| History · Yield bridge · Costs · Pricing break-even | The diagnosis: F2, F3, F4, F5 |
+| Forecast · WACC · DCF | The valuation, one chain of plain formulas |
+| Reverse DCF | F1: Goal Seek for the growth the price implies |
+| Scenarios · Comps | Target price; peer cross-check |
+| February call · Checks · Sources | F6 scorecard; 12 checks; every source |
+
+Blue = input, black = formula, yellow = our estimate, green = key output. Three cells are solved rather than calculated (as with Goal Seek) and pasted; a check on the Checks tab proves each still holds.
 
 ## Read by role
 
 | You are | Read | Time |
 | --- | --- | --- |
-| Equity research, banking, corporate finance | Note → model (Start here tab) → preview and reaction | 15 min |
-| Fintech strategy | Yield bridge → pricing break-even → note | 10 min |
+| Equity research, banking, corporate finance | Report pages 1–3 → Thesis pages → model (Cover, Forecast, DCF, Reverse DCF) | 15 min |
+| Fintech strategy | Report: Thesis 2/3 (take rate, tiering) and Recommendations → Yield bridge tab | 10 min |
+| Want to check the numbers | [Method](appendix/method.md) → Checks tab → `01-model/check/dcf_check.py` | 10 min |
 
 ## Repository layout
 
 | Folder | Contents |
 | --- | --- |
-| [`01-model/`](01-model/) | Excel model (single source of truth) and an independent DCF check |
-| [`02-note/`](02-note/) | Initiation note (PDF) |
-| [`03-earnings-call/`](03-earnings-call/) | Preview locked before results, reaction after |
-| [`data/`](data/) | Extracted figures from filings (raw PDFs listed in sources, not committed) |
-| [`appendix/`](appendix/) | Method notes and limits |
-| [`sources.md`](sources.md) | Every source, with link and date read |
-| [`PLAN.md`](PLAN.md) | Project plan |
+| [`01-model/`](01-model/) | The Excel model, its builder ([`build/`](01-model/build/)) and independent checks ([`check/`](01-model/check/)) |
+| [`02-note/`](02-note/) | The equity research report (PDF) |
+| [`03-earnings-call/`](03-earnings-call/) | Preview locked before results; reaction after |
+| [`data/extracted/`](data/extracted/) | Figures extracted from Adyen's letters, peer data, weekly prices |
+| [`appendix/`](appendix/) | [Method](appendix/method.md) and the [Phase 0 fact check](appendix/phase-0-verification.md) |
+| [`sources.md`](sources.md) · [`PLAN.md`](PLAN.md) | Every source with link and date read; the question, findings and rules |
+
+## How this connects to my other projects
+
+Three projects look at European payments from three sides: the **user** ([Revolut](https://github.com/mghazwan06-star/revolut-investing-strategy-case)), the **company** (this one) and the **market** (Wero, upcoming). User behaviour drives volume; volume times the take rate a company keeps drives value; the rules of the market decide both.
 
 ## Limits
 
 - Public data only; no management access or merchant-level data.
-- Merchant-size and some segment splits are my estimates and are marked.
+- Estimates are marked in the model (yellow) and listed in the [method](appendix/method.md#limits).
 - Study project, not investment advice.

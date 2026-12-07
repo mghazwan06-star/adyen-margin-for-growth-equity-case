@@ -1,207 +1,129 @@
-"""Independent DCF check (Phase 3).
+"""Independent check of the valuation model, in plain Python.
 
-Reads ONLY the blue inputs on the Assumptions tab and the reported H1 2026 / FY2025
-numbers on the History tab of adyen-model.xlsx, rebuilds the forecast and the DCF in plain
-Python (no Excel formulas), and prints the value per share. The model's DCF tab must
-match it (Checks tab). Run:
+Reads only hard-coded numbers from adyen-model.xlsx (the blue inputs on Assumptions and Scenarios, Adyen's reported
+figures on History, the weekly prices on WACC) and rebuilds the forecast, the WACC and the DCF without any Excel
+formula. Used two ways:
 
-    python3 01-model/check/dcf_check.py            # prints value per share
-    python3 01-model/check/dcf_check.py --phase4   # reverse DCF, scenarios, tornado and grids, for the Checks tab
+    python3 01-model/check/dcf_check.py      # prints value per share, scenario values, reverse-DCF results
+
+and by 01-model/build/build_model.py, which pastes the three solved numbers into the workbook (the price-implied
+growth, the break-even WACC and the scenario values). The Checks tab then proves the workbook agrees.
 """
-import sys
-from datetime import datetime
+import json
+import math
 from pathlib import Path
 
 import openpyxl
 
-XLSX = Path(__file__).resolve().parents[1] / "adyen-model.xlsx"
-YEARS = 6  # FY2026E .. FY2031E
+ROOT = Path(__file__).resolve().parents[2]
+XLSX = ROOT / "01-model" / "adyen-model.xlsx"
+CELLS = ROOT / "01-model" / "build" / "cells.json"
+SCEN_ROWS = {"g27": 6, "dec": 7, "m31": 8, "capex_ss": 9}
 
 
-_CACHE = {}
+def read(path=XLSX):
+    wb = openpyxl.load_workbook(path)
+    cells = json.loads(CELLS.read_text())
+
+    def v(key):
+        sh, c = cells[key].split("!")
+        return wb[sh][c].value
+
+    h = wb["History"]
+    H = lambda row, col: float(h[f"{col}{row}"].value)
+    I = {k: v(k) for k in ("price", "shares", "own_cash", "leases", "rf", "erp", "tax", "tg", "q3_26", "q3_25", "q4_g",
+                           "nr_g26", "m26", "capex26", "da26", "scen", "fade", "m27", "da31", "nwc", "dyT")}
+    I["days"] = (v("val_date") - v("bs_date")).days
+    # History: N = H1 2025, O = H2 2025, P = H1 2026. Rows: 7 volume, 18 net revenue, 30 EBITDA, 31 D&A,
+    # 25+26 staff (wages, social), 28 other costs, 29 other income, 33 finance income, 40 capex, 44 total cash, 45 payables to merchants, 46 receivables from merchants
+    I["vol_h1_25"], I["vol_h2_25"], I["vol_h1_26"] = H(7, "N"), H(7, "O"), H(7, "P")
+    I["nr25"] = H(18, "N") + H(18, "O")
+    # EBITDA (row 30) is a formula on History, so rebuild it: net revenue − staff − other costs + other income
+    I["h1_ebitda"] = H(18, "P") - H(25, "P") - H(26, "P") - H(28, "P") + H(29, "P")
+    I["h1_da"], I["h1_capex"] = H(31, "P"), H(40, "P")
+    I["float_pct"] = (H(45, "P") - H(46, "P")) / (H(7, "P") * 2 * 1000)  # € m ÷ (€ bn × 1,000)
+    I["dy0"] = H(33, "P") * 2 / ((H(44, "P") + H(44, "O")) / 2)
+    sc = wb["Scenarios"]
+    I["cases"] = [{k: float(sc[f"{col}{r}"].value) for k, r in SCEN_ROWS.items()} for col in "BCD"]
+    # WACC: beta regressed on weekly log returns
+    w = wb["WACC"]
+    px = [(w[f"F{r}"].value, w[f"G{r}"].value) for r in range(7, w.max_row + 1) if isinstance(w[f"F{r}"].value, (int, float))]
+    ra = [math.log(px[i][0] / px[i - 1][0]) for i in range(1, len(px))]
+    rm = [math.log(px[i][1] / px[i - 1][1]) for i in range(1, len(px))]
+    ma, mm = sum(ra) / len(ra), sum(rm) / len(rm)
+    I["beta_raw"] = sum((a - ma) * (b - mm) for a, b in zip(ra, rm)) / sum((b - mm) ** 2 for b in rm)
+    I["wacc"] = I["rf"] + (0.67 * I["beta_raw"] + 0.33) * I["erp"]
+    return I
 
 
-def read_inputs(path=XLSX):
-    key = (str(path), Path(path).stat().st_mtime)
-    if key not in _CACHE:
-        _CACHE[key] = _read_inputs(path)
-    return _CACHE[key]
+def cash_flows(I, case, g27=None):
+    """Seven-year forecast -> the six cash flows the DCF discounts (H2 2026E, FY2027E..FY2031E)."""
+    g27 = case["g27"] if g27 is None else g27
+    t = I["tax"]
+    vol = [I["vol_h1_25"] + I["vol_h2_25"],
+           I["vol_h1_26"] + I["q3_26"] + (I["vol_h2_25"] - I["q3_25"]) * (1 + I["q4_g"])]
+    nr = [I["nr25"], I["nr25"] * (1 + I["nr_g26"])]
+    tr = [None, nr[1] / vol[1] * 10]
+    for k in range(5):  # FY2027..FY2031
+        vol.append(vol[-1] * (1 + g27 - k * I["fade"]))
+        tr.append(tr[-1] * (1 - case["dec"]))
+        nr.append(vol[-1] * tr[-1] / 10)
+    m = [None, I["m26"], I["m27"]] + [I["m27"] + (case["m31"] - I["m27"]) * k / 4 for k in (1, 2, 3, 4)]
+    dap = [None] + [I["da26"] + (I["da31"] - I["da26"]) * k / 5 for k in range(6)]
+    cxp = [None, I["capex26"]] + [case["capex_ss"]] * 5
+    dy = [None] + [I["dy0"] + (I["dyT"] - I["dy0"]) * k / 5 for k in range(6)]
+    cf = []
+    for y in range(1, 7):
+        ebitda, da, capex = nr[y] * m[y], nr[y] * dap[y], nr[y] * cxp[y]
+        dnwc = I["nwc"] * (nr[y] - nr[y - 1])
+        fia = vol[y] * I["float_pct"] * 1000 * dy[y] * (1 - t)
+        if y == 1:  # H2 2026 = FY2026 less the H1 actual; working capital and float interest halved
+            ebitda, da, capex, dnwc, fia = ebitda - I["h1_ebitda"], da - I["h1_da"], capex - I["h1_capex"], dnwc / 2, fia / 2
+        cf.append((ebitda - da) * (1 - t) + da - capex - dnwc + fia)
+    return cf, vol
 
 
-def _read_inputs(path=XLSX):
-    wb = openpyxl.load_workbook(path)  # formulas as written; we read input cells only
-    a, h = wb["Assumptions"], wb["History"]
-    # Assumptions rows are looked up by label so the check does not depend on row order
-    lab = {str(a.cell(r, 1).value).strip(): a.cell(r, 2).value for r in range(5, 80) if a.cell(r, 1).value}
-    # reported history (columns: N = H1 2025, O = H2 2025, P = H1 2026)
-    hv = lambda row, col: float(h[f"{col}{row}"].value)
-    hist = dict(
-        vol_h1_26=hv(7, "P"), vol_h1_25=hv(7, "N"), vol_h2_25=hv(7, "O"),
-        dig=hv(8, "P"), uc=hv(9, "P"), plat=hv(10, "P"),
-        nr_h1_26=hv(18, "P"), nr_h1_25=hv(18, "N"), nr_h2_25=hv(18, "O"),
-        nr_dig=hv(19, "P"), nr_uc=hv(20, "P"), nr_plat=hv(21, "P"),
-        ebitda_h1=hv(18, "P") - (hv(25, "P") + hv(26, "P")) - hv(28, "P") + hv(29, "P"),
-        da_h1=hv(31, "P"), capex_h1=hv(40, "P"),
-        pay=hv(45, "P"), rec=hv(46, "P"), cash_prev=hv(44, "O"), cash=hv(44, "P"),
-        fin_inc=hv(33, "P"),
-    )
-    return lab, hist
+def value(I, cf, w=None, g=None):
+    w = I["wacc"] if w is None else w
+    g = I["tg"] if g is None else g
+    ts = [0.25, 1, 2, 3, 4, 5]
+    pv = sum(c / (1 + w) ** t for c, t in zip(cf, ts))
+    tv = cf[-1] * (1 + g) / (w - g) / (1 + w) ** 5.5
+    return (pv + tv + I["own_cash"] - I["leases"]) * (1 + w) ** (I["days"] / 365) / I["shares"]
 
 
-def run(path=XLSX, overrides=None):
-    lab, H = read_inputs(path)
-    if overrides:
-        lab = {**lab, **overrides}
-    g = lambda k: float(lab[k])
-
-    tax = g("Tax rate")
-    wacc_ke = g("Risk-free rate") + g("Beta used") * g("Equity risk premium")
-    wacc = wacc_ke  # 100% equity weight; leases are deducted as debt in the bridge
-    if "WACC override" in lab:  # used for grids and the flip-point solve
-        wacc = float(lab["WACC override"])
-
-    # ---- FY2026E anchor: guidance-based net revenue, volume = H1 + Q3 + Q4E
-    nr25 = H["nr_h1_25"] + H["nr_h2_25"]
-    nr26 = nr25 * (1 + g("FY2026E net revenue growth (guidance 21-23% cc)"))
-    q3_vol = g("Q3 2026 volume (EUR bn)")
-    q4_25 = H["vol_h2_25"] - g("Q3 2025 volume (EUR bn)")
-    vol26 = H["vol_h1_26"] + q3_vol + q4_25 * (1 + g("Q4 2026 volume growth y/y"))
-    seg_share_v = [H["dig"] / H["vol_h1_26"], H["uc"] / H["vol_h1_26"], H["plat"] / H["vol_h1_26"]]
-    seg_share_r = [H["nr_dig"] / H["nr_h1_26"], H["nr_uc"] / H["nr_h1_26"], H["nr_plat"] / H["nr_h1_26"]]
-    vol = [[vol26 * s] for s in seg_share_v]
-    nrs = [[nr26 * s] for s in seg_share_r]
-    yld = [[nrs[i][0] / vol[i][0] * 10 for _ in [0]][0] for i in range(3)]  # bps
-    spreads = [g("Volume growth spread Digital"), g("Volume growth spread Unified Commerce"), g("Volume growth spread Platforms")]
-    gt = []
-    for t in range(1, YEARS):
-        gt.append(g("Volume growth FY2027E (base)") - g("Volume growth fade per year") * (t - 1))
-    cur_y = list(yld)
-    for t in range(1, YEARS):
-        for i in range(3):
-            vol[i].append(vol[i][-1] * (1 + gt[t - 1] + spreads[i]))
-            cur_y[i] = cur_y[i] * (1 - g("Yield decline per year"))
-            nrs[i].append(vol[i][-1] * cur_y[i] / 10)
-    V = [sum(vol[i][t] for i in range(3)) for t in range(YEARS)]
-    NR = [sum(nrs[i][t] for i in range(3)) for t in range(YEARS)]
-
-    # margins, D&A, capex, NWC
-    m27, m31 = g("EBITDA margin FY2027E"), g("EBITDA margin FY2031E (base)")
-    marg = [g("EBITDA margin FY2026E")] + [m27 + (m31 - m27) * (t - 1) / 4 for t in range(1, YEARS)]
-    da_pct = [g("D&A % net revenue FY2026E")] + [
-        g("D&A % net revenue FY2026E") + (g("D&A % net revenue FY2031E") - g("D&A % net revenue FY2026E")) * t / 5
-        for t in range(1, YEARS)]
-    capex_pct = [g("Capex % net revenue FY2026E")] + [g("Capex % net revenue (steady state)")] * (YEARS - 1)
-    EBITDA = [NR[t] * marg[t] for t in range(YEARS)]
-    DA = [NR[t] * da_pct[t] for t in range(YEARS)]
-    CAPEX = [NR[t] * capex_pct[t] for t in range(YEARS)]
-    prevNR = [nr25] + NR[:-1]
-    DNWC = [g("Net working capital % net revenue") * (NR[t] - prevNR[t]) for t in range(YEARS)]
-
-    # FCFF; FY2026E counts only H2 (cash at 30 Jun 2026 already holds H1)
-    def fcff(t, h1=None):
-        e, d, c, n = EBITDA[t], DA[t], CAPEX[t], DNWC[t]
-        if h1:
-            e, d, c, n = e - h1["ebitda"], d - h1["da"], c - h1["capex"], n * (1 - H["nr_h1_26"] / NR[0])
-        ebit = e - d
-        return ebit * (1 - tax) + d - c - n
-    F = [fcff(0, dict(ebitda=H["ebitda_h1"], da=H["da_h1"], capex=H["capex_h1"]))] + [fcff(t) for t in range(1, YEARS)]
-    timing = [0.25] + [float(t) for t in range(1, YEARS)]  # years from 30 Jun 2026, mid-period
-    pv = sum(F[t] / (1 + wacc) ** timing[t] for t in range(YEARS))
-    gr = g("Terminal growth")
-    tv = F[-1] * (1 + gr) / (wacc - gr)
-    pv_tv = tv / (1 + wacc) ** 5.0  # mid-year flows: Gordon TV discounted at 5.0 (= 5.5 end-of-FY31 less half a year)
-    tv_exit = EBITDA[-1] * g("Exit EV/EBITDA multiple")
-    pv_tv_exit = tv_exit / (1 + wacc) ** 5.5
-
-    # float income (below EBITDA): float = ratio x volume; yield fades to terminal rate
-    ratio = (H["pay"] - H["rec"]) / (H["vol_h1_26"] * 2 * 1000)
-    y0 = H["fin_inc"] * 2 / ((H["cash_prev"] + H["cash"]) / 2)
-    yT = g("Deposit yield terminal")
-    ys = [y0 + (yT - y0) * t / 5 for t in range(YEARS)]
-    FI = [ratio * V[t] * 1000 * ys[t] * (1 - tax) for t in range(YEARS)]
-    FI_cf = [FI[0] / 2] + FI[1:]  # H2 2026 only for the stub
-    pv_fi = sum(FI_cf[t] / (1 + wacc) ** timing[t] for t in range(YEARS))
-    tv_fi = FI[-1] * (1 + gr) / (wacc - gr)
-    pv_tv_fi = tv_fi / (1 + wacc) ** 5.0
-
-    ev = pv + pv_tv
-    cash = g("Own cash pro forma for acquisitions (EUR m)")
-    leases = g("Lease liabilities (EUR m)")
-    equity_at_bs = ev + pv_fi + pv_tv_fi + cash - leases
-    days = (lab["Valuation date"] - lab["Balance sheet date"]).days
-    equity = equity_at_bs * (1 + wacc) ** (days / 365)
-    vps = equity / g("Shares outstanding (diluted, m)")
-    return dict(vps=vps, wacc=wacc, y31=NR[-1] / V[-1] * 10, tv_mult=tv / EBITDA[-1], nrcagr=(NR[-1] / NR[0]) ** 0.2 - 1, ev=ev, pv=pv, pv_tv=pv_tv, tv_pct=pv_tv / ev, pv_fi_total=pv_fi + pv_tv_fi,
-                fi_pct=(pv_fi + pv_tv_fi) * (1 + wacc) ** (days / 365) / equity, equity=equity,
-                NR=NR, V=V, EBITDA=EBITDA, F=F, FI=FI, cagr=(V[-1] / V[0]) ** 0.2 - 1,
-                vps_exit=(((pv + pv_tv_exit) + pv_fi + pv_tv_fi + cash - leases) * (1 + wacc) ** (days / 365)) / g("Shares outstanding (diluted, m)"))
-
-
-def solve(key, lo, hi, metric="vps", target=None, direction=+1, overrides=None, iters=60):
-    """Bisection on one input. metric 'vps' (target defaults to the share price) or 'cagr'.
-    direction +1: metric rises with the input; -1: falls. Returns (input, result dict)."""
-    lab, _ = read_inputs()
-    if target is None:
-        target = float(lab["Share price"])
-    ov = dict(overrides or {})
-    for _ in range(iters):
+def solve(f, lo, hi, tol=1e-12):
+    flo = f(lo)
+    for _ in range(200):
         mid = (lo + hi) / 2
-        m = run(overrides={**ov, key: mid})[metric]
-        if (m - target) * direction < 0:
-            lo = mid
+        fm = f(mid)
+        if (fm > 0) == (flo > 0):
+            lo, flo = mid, fm
         else:
             hi = mid
-    return mid, run(overrides={**ov, key: mid})
+        if hi - lo < tol:
+            break
+    return (lo + hi) / 2
+
+
+def solve_all(path=XLSX):
+    I = read(path)
+    base = I["cases"][1]
+    scen = [value(I, cash_flows(I, c)[0]) for c in I["cases"]]
+    sel = I["cases"][int(I["scen"]) - 1]
+    vps = value(I, cash_flows(I, sel)[0])
+    g_imp = solve(lambda g: value(I, cash_flows(I, base, g)[0]) - I["price"], -0.05, 0.40)
+    cf_base = cash_flows(I, base)[0]
+    w_imp = solve(lambda w: value(I, cf_base, w=w) - I["price"], I["tg"] + 0.005, 0.30)
+    vol_imp = cash_flows(I, base, g_imp)[1]
+    vol_base = cash_flows(I, base)[1]
+    cagr = lambda v: (v[6] / v[1]) ** (1 / 5) - 1
+    return {"vps": vps, "wacc": I["wacc"], "beta_raw": I["beta_raw"], "scen": scen,
+            "target": sum(p * s for p, s in zip((0.3, 0.5, 0.2), scen)),
+            "implied_g27": g_imp, "implied_cagr": cagr(vol_imp), "base_cagr": cagr(vol_base), "implied_wacc": w_imp}
 
 
 if __name__ == "__main__":
-    r = run()
-    for k in ("wacc", "cagr", "tv_pct", "fi_pct", "ev", "equity", "vps", "vps_exit"):
-        print(f"{k:10s} {r[k]:,.4f}")
-    print("NR", [round(x) for x in r["NR"]]); print("V", [round(x) for x in r["V"]])
-    print("FCFF", [round(x) for x in r["F"]])
-    print(f"VALUE_PER_SHARE {r['vps']:.4f}")
-
-
-# ---------------------------------------------------------------------------------------------------- Phase 4
-VOL, DEC, MAR = "Volume growth FY2027E (base)", "Yield decline per year", "EBITDA margin FY2031E (base)"
-SCENARIOS = {  # must match the blue inputs on the Scenarios tab
-    "Bear": {VOL: 0.167, "Volume growth fade per year": 0.02, DEC: 0.05, MAR: 0.48, "Capex % net revenue (steady state)": 0.07},
-    "Base": {},
-    "Bull": {VOL: 0.25, "Volume growth fade per year": 0.02, DEC: 0.015, MAR: 0.57, "Capex % net revenue (steady state)": 0.05},
-}
-PROBS = {"Bear": 0.30, "Base": 0.50, "Bull": 0.20}
-
-
-def phase4():
-    out = {}
-    base = run()
-    out["base_vps"], out["base_cagr"] = base["vps"], base["cagr"]
-    g, r = solve(VOL, -0.30, 0.80)
-    out["implied_g27"], out["implied_cagr"], out["implied_nrcagr"] = g, r["cagr"], r["nrcagr"]
-    d, r = solve(DEC, -0.10, 0.60, direction=-1)
-    out["implied_decline"], out["implied_y31"] = d, r["y31"]
-    m, r = solve(MAR, -0.50, 0.95)
-    out["implied_margin"] = m
-    cases = {"low beta": {"Beta used": 1.292}, "high beta": {"Beta used": 1.671}, "ERP 5%": {"Equity risk premium": 0.05},
-             "high beta + ERP 5%": {"Beta used": 1.671, "Equity risk premium": 0.05}}
-    for k, ov in cases.items():
-        _, r = solve(VOL, -0.30, 0.80, overrides=ov)
-        out[f"implied_cagr [{k}]"] = r["cagr"]
-        out[f"base value [{k}]"] = run(overrides=ov)["vps"]
-    for f in (0.0, 0.04):
-        _, r = solve(VOL, -0.30, 0.80, overrides={"Volume growth fade per year": f})
-        out[f"implied_cagr [fade {f}]"] = r["cagr"]
-    # flip point: path with CAGR = base - 5pp, then the WACC at which it is worth the price
-    g5, r5 = solve(VOL, -0.30, 0.80, metric="cagr", target=base["cagr"] - 0.05)
-    w, rw = solve("WACC override", 0.035, 0.40, direction=-1, overrides={VOL: g5})
-    out["flip_cagr"], out["flip_wacc"] = r5["cagr"], rw["wacc"]
-    vals = {k: run(overrides=o)["vps"] for k, o in SCENARIOS.items()}
-    out.update({f"scenario {k}": v for k, v in vals.items()})
-    out["weighted"] = sum(PROBS[k] * vals[k] for k in vals)
-    return out
-
-
-if __name__ == "__main__" and "--phase4" in sys.argv:
-    for k, v in phase4().items():
-        print(f"{k:34s} {v:,.6f}")
+    r = solve_all()
+    for k, v in r.items():
+        print(f"{k:14s}", [round(x, 2) for x in v] if isinstance(v, list) else round(v, 4))

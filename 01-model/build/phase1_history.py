@@ -1,10 +1,10 @@
-"""Phase 1: build the History, Yield bridge and Costs tabs of adyen-model.xlsx.
+"""The History, Yield bridge and Costs tabs of adyen-model.xlsx (called by build_model.py).
 
 Reads every hard-coded input from data/extracted/history-halves.csv (each row has a
 source ID) and writes it into the workbook as blue inputs; everything else is a live
-Excel formula. Re-run after changing the CSV:
+Excel formula. To rebuild the workbook:
 
-    python3 01-model/build/phase1_history.py
+    python3 01-model/build/build_model.py
 """
 import csv
 from collections import defaultdict
@@ -472,68 +472,3 @@ def build_costs(wb, R):
         ws.column_dimensions[COL[p]].width = 10
     ws.column_dimensions["B"].width = 14
     ws.column_dimensions["C"].width = 14
-
-
-# ----------------------------------------------------------------------------- links
-def update_links(wb, R, br):
-    f = wb["Findings & actions"]
-    b0 = br["b0"]
-    main = br["main_col"]
-    f["C6"] = f"='Yield bridge'!{main}{b0+10}"
-    f["C6"].number_format = '0%'
-    f["D6"] = f"=\"Total change \"&TEXT('Yield bridge'!{main}{b0+9},\"0.00\")&\" bps (H1 25→H1 26)\""
-    f["F6"] = '=IF(C6="","PENDING",IF(C6>=0.6,"Tiering-driven",IF(C6<=0.4,"Structural","Mixed")))'
-    f["C8"] = "=Costs!B56"
-    f["C8"].number_format = '0%'
-    f["B8"] = "Share of the 2025→2026E margin fall from recurring (organic) cost growth"
-    f["D8"] = "=\"Margin \"&TEXT(Costs!B48,\"0.0%\")&\" → \"&TEXT(Costs!B54,\"0.0%\")"
-    f["E8"] = ">50% recurring → margin risk (lower terminal margin); else one-off/acquired → recoverable"
-    f["F8"] = '=IF(C8="","PENDING",IF(C8>0.5,"Recurring-led: margin risk","One-off/acquired: recoverable"))'
-    f["C9"] = f"=History!P{R['fi_ltm_ni']}"
-    f["C9"].number_format = '0%'
-    f["B9"] = ("Interest-dependent share of earnings (proxy for equity value until Phase 3): after-tax finance "
-               "income ÷ LTM net income")
-    f["D9"] = f"=\"Finance income = \"&TEXT(History!P{R['fi_share']},\"0.0%\")&\" of H1 26 pre-tax profit\""
-    c = wb["Checks"]
-    c["B6"] = (f"=IF(AND(ABS('Yield bridge'!D{b0+7}-'Yield bridge'!D{b0+8})<0.001,"
-               f"ABS('Yield bridge'!E{b0+7}-'Yield bridge'!E{b0+8})<0.001),\"OK\",\"FAIL\")")
-    c["A8"] = "History ties: pre-tax profit rebuilt = reported (all halves); own cash H1 26 = Adyen's €4.9bn (±€10m)"
-    c["B8"] = (f"=IF(AND(SUMPRODUCT(ABS(History!B{R['pbt']}:P{R['pbt']}-History!B{R['pbt_rep']}:P{R['pbt_rep']}))<1,"
-               f"ABS(History!P{R['nc_excl']}-4900)<10),\"OK\",\"FAIL\")")
-    c["A10"] = "Take rate ties to Adyen-reported (H1 2024 → H1 2026, ±0.05 bps: Adyen rounds to 0.1)"
-    c["B10"] = (f"=IF(SUMPRODUCT(--(ABS(History!L{R['tr']}:P{R['tr']}-History!L{R['tr_rep']}:P{R['tr_rep']})>0.051))=0,"
-                f"\"OK\",\"FAIL\")")
-    c["B5"] = '=IF(COUNT(Scenarios!B11:D11)=0,"PENDING",IF(ABS(Scenarios!E11-1)<0.0001,"OK","FAIL"))'
-    c["B11"] = '=IF(COUNTIF(B5:B10,"FAIL")>0,"FAIL",IF(COUNTIF(B5:B10,"PENDING")>0,"PENDING","OK"))'
-
-    s = wb["Sources"]
-    hdr = [c.value for c in s[4]]
-    existing = {s.cell(row=r, column=1).value: r for r in range(5, s.max_row + 1)}
-    rows = {
-        "S6": ["S6", "Shareholder letters H1 2019–H2 2024 (12), incl. interim financial statements", "Adyen",
-               "https://investors.adyen.com/financials", "7 Dec 2026", "Primary", "Downloaded; text in data/extracted"],
-        "S12": ["S12", "Q3 2025 business update: net revenue €598.4m, volume €346.9bn", "Adyen",
-                "https://investors.adyen.com/financials/q3-2025", "7 Dec 2026", "Primary", "Downloaded"],
-    }
-    for k, vals in rows.items():
-        r = existing.get(k) or s.max_row + 1
-        for j, v in enumerate(vals[: len(hdr)]):
-            s.cell(row=r, column=j + 1, value=v)
-
-    st = wb["Start here"]
-    st["A3"] = "Status: Phase 1 done (History, Yield bridge, Costs filled from Adyen's letters). Forecast and valuation tabs still empty."
-
-
-def main():
-    wb = openpyxl.load_workbook(XLSX)
-    R = build_history(wb)
-    br = build_bridge(wb, R)
-    build_costs(wb, R)
-    update_links(wb, R, br)
-    wb.save(XLSX)
-    print("rows:", R)
-    print("bridge:", br)
-
-
-if __name__ == "__main__":
-    main()
