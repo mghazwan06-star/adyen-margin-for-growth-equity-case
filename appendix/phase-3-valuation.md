@@ -45,7 +45,7 @@ Volume growth is the lever that matters most, which is why F1 is framed as "what
 
 - **Risk-free rate and ERP are secondary and dated:** Bund ~3.3% from Trading Economics (12 Nov 2026), Damodaran's 4.20% implied ERP (1 Oct 2026). Re-pull on valuation day. Many practitioners use ~5% for the ERP; the Phase 4 grid will show it.
 - **Volume path, yield decline, terminal margin and the exit multiple are my estimates.** The 14x exit multiple is a placeholder until the comps are in; the exit-multiple cross-check gives €1,359.
-- **Pro forma cash of €4.6bn** is Adyen's own approximation; Talon.One (€750m) and Orb ($335m) look larger than the €0.3bn Adyen subtracts, so part may have been paid in shares or sits elsewhere. To confirm against the FY2026 balance sheet.
+- **Pro forma cash of €4.6bn** is Adyen's figure and it reconciles: Talon.One (€750m) plus Orb ($335m, about €0.29bn) is about €1.04bn, of which €655m was already paid before 30 Jun ("prepaid acquisition consideration" in the H1 2026 balance sheet and cash flow). Only about €0.3bn was still to pay, so €4.9bn → €4.6bn.
 - Lease additions after 2026 are not modelled (capex excludes right-of-use assets); small.
 - Peer-beta cross-check is deferred to Phase 4 with the comps.
 

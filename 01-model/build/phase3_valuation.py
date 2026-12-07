@@ -62,7 +62,7 @@ ASSUMPTIONS = [
     (32, "Volume growth spread Unified Commerce", 0.03, PCT, "", "EST", "Unified Commerce volume +30% in H2 2025, ahead of total", True),
     (33, "Volume growth spread Platforms", 0.07, PCT, "", "EST", "Platforms net revenue +37% in H1 2026; smallest base", True),
     (34, "Deposit yield terminal", 0.02, PCT, "", "EST", "Yield on merchant float fades from the H1 2026 implied 2.5% to this by FY2031E (roughly the ECB deposit-rate neutral level). F5 sensitivity in Phase 4", True),
-    (35, "Own cash pro forma for acquisitions (EUR m)", 4600, N0, "EUR m", "S3", "Adyen: €4.9bn own cash; 'net of the acquisitions of Talon.One and Orb approximately €4.6 billion'", False),
+    (35, "Own cash pro forma for acquisitions (EUR m)", 4600, N0, "EUR m", "S3", "Adyen: €4.9bn own cash; 'net of the acquisitions of Talon.One and Orb approximately €4.6 billion'. Reconciles: €655m was already prepaid before 30 Jun (balance sheet and cash flow, 'Prepaid acquisition consideration'), so only ~€0.3bn of the ~€1.04bn price was still to pay", False),
     (36, "Lease liabilities (EUR m)", 409.363, N1, "EUR m", "S3", "Non-current 338.307 + current 71.056 at 30 Jun 2026; treated as debt", False),
     (37, "Balance sheet date", datetime(2026, 6, 30), "d mmm yyyy", "", "S3", "Cash flows from 1 Jul 2026 are valued; net cash is as at this date", False),
 ]
