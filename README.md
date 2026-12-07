@@ -51,6 +51,7 @@ Three projects look at European payments from three sides: the **user** ([Revolu
 | [`appendix/`](appendix/) | Method notes and limits |
 | [`sources.md`](sources.md) | Every source, with link and date read |
 | [`PLAN.md`](PLAN.md) | Project plan |
+| [`PROGRESS.md`](PROGRESS.md) | Phase-by-phase checklist, findings tracker and work log |
 
 ## Limits
 

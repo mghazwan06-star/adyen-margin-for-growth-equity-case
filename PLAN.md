@@ -2,6 +2,8 @@
 
 Revised 7 Dec 2026 · Muhammad Ghazwan · Independent student project, not investment advice.
 
+Where the work stands: [PROGRESS.md](PROGRESS.md).
+
 ## The question
 
 **Has Adyen traded margin for growth, and does a share price down 37% in a year already price that in?**
