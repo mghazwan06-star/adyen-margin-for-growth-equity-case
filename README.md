@@ -2,13 +2,15 @@
 
 **An equity research and payments unit-economics case on Adyen** · Muhammad Ghazwan, BSc Economics and Business Economics (Finance), University of Amsterdam · Dec 2026 to Feb 2027 · *Independent student project, not affiliated with Adyen, not investment advice.*
 
-> **Status: v1, in progress.** F2, F3, F4 and F5 are filled from the model (Phases 1–2); F1 and F6 are still placeholders.
+> **Status: v1, in progress.** F2, F3, F4 and F5 are filled from the model (Phases 1–3); F1 and F6 are still placeholders.
 >
 > **Phase 0 done (7 Dec 2026):** every fact the project stands on was checked against Adyen's own documents; two widely repeated claims were rejected. See the [fact check](appendix/phase-0-verification.md).
 >
 > **Phase 1 done (7 Dec 2026):** 15 half-years of Adyen's financials (H1 2019 to H1 2026) entered and reconciled; take-rate bridge, cost per € bn and margin walk built. See the [diagnosis](appendix/phase-1-diagnosis.md).
 >
 > **Phase 2 done (7 Dec 2026):** break-even test of volume tiering built and checked two ways. See the [tiering note](appendix/phase-2-tiering.md).
+>
+> **Phase 3 done (7 Dec 2026):** forecast, DCF and WACC built; an independent script reproduces the value per share. See the [valuation note](appendix/phase-3-valuation.md).
 
 **The answer:** _Adyen's price assumes only X% volume growth a year to 2031, against Y% in my base case, so the shares are worth €Z (±W% vs today). A bps of the take-rate decline comes from volume tiering, which pays back at B% extra volume, so Adyen should [action]. I called FY2026 net revenue within C% of actual._ (filled only from the model)
 
@@ -20,7 +22,7 @@
 | **F2** | Why the take rate fell (16.8 → 16.2 bps, H1 25 → H1 26) | **84% (−0.54 bps) within segments**, 16% (−0.10 bps) segment mix. Excluding one large customer, the take rate has fallen 3–4% a year since 2024 | **Tiering-driven:** model ~0.5 bps a year of decline, no recovery to 17 bps | [Diagnosis](appendix/phase-1-diagnosis.md#f2-the-take-rate-falls-about-0507-bps-a-year-and-the-202425-rise-hid-it) · Yield bridge tab |
 | **F3** | Does volume tiering pay? | **6.3% extra volume per bp** needed to break even vs **16.7%** existing-merchant growth (range 14–21%). Tiers give back **€41m a half-year (~€81m a year, 23% of gross growth)**; they must cause **≥23%** of that growth to pay | **Keep tiers**; no tiering below ~7 bps take rate; tighten first in Digital (needs 28%) | [Tiering note](appendix/phase-2-tiering.md) · Pricing break-even tab |
 | **F4** | Where the margin went (52.7% → 50.0%) | **1.4 of 2.7 pp (53%) recurring**, mostly other opex (+31% in H1 26); acquisitions 1.0 pp, deal costs 0.2 pp. Cost per € bn still falls; revenue per € bn falls faster | **Recurring-led: margin risk** (borderline: flips if acquisitions cost >1.1 pp) | [Diagnosis](appendix/phase-1-diagnosis.md#f4-costs-are-not-outgrowing-volume-they-are-outgrowing-revenue) · Costs tab |
-| **F5** | Profit from rates, not payments | **19.9% of H1 26 pre-tax profit is interest** (peak 33% in H1 24); **€116m** pre-tax lost per 1 pp rate cut; 18% of LTM net income | **Value separately**; EV on €4.9bn own cash, not €12.4bn (€7.5bn is merchants' money) | [Diagnosis](appendix/phase-1-diagnosis.md#f5-interest-is-a-fifth-of-profit-and-it-sits-below-ebitda) · History tab |
+| **F5** | Profit from rates, not payments | **19.9% of H1 26 pre-tax profit is interest** (peak 33% in H1 24); **€116m** pre-tax lost per 1 pp rate cut; 18% of LTM net income; **10.9% of equity value** in the DCF | **Value separately**; EV on €4.9bn own cash, not €12.4bn (€7.5bn is merchants' money) | [Diagnosis](appendix/phase-1-diagnosis.md#f5-interest-is-a-fifth-of-profit-and-it-sits-below-ebitda) · History tab |
 | **F6** | The February call | _Net revenue within X% of actual vs consensus Y%_ | _Public scorecard; model fixed where wrong_ | [Preview](03-earnings-call/preview.md) · [Reaction](03-earnings-call/reaction.md) |
 
 Each finding has a decision rule written **before** the data came in: see [PLAN.md](PLAN.md#results-first-what-the-project-must-find-out).
