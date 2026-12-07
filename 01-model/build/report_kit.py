@@ -1,6 +1,6 @@
 """House style, page frame, tables and SVG chart helpers for the equity research report (report.py).
 
-Portrait A4, 794 x 1123 px at 96 dpi. Prose is set in Charter, exhibits and tables in Helvetica Neue.
+Portrait A4, 794 x 1123 px at 96 dpi. One type family throughout: Helvetica Neue.
 Colour roles are fixed across every exhibit:
     HOUSE  our base case / Adyen            BRONZE  the share price and what it implies
     TEAL   secondary series, positive steps  RED     negative steps, downside, risk
@@ -19,7 +19,6 @@ GREY, GREY2, GREY_L, GRID = "#7D858B", "#A9B0B5", "#D9DDE0", "#E7EAEC"
 INK, INK2, RULE = "#16191B", "#4A5359", "#C9CFD3"
 
 SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
-SERIF = "Charter, 'Iowan Old Style', Georgia, serif"
 
 W_PAGE, H_PAGE = 794, 1123
 M_L, M_R = 58, 58
@@ -78,10 +77,10 @@ body {{ font-family: {SANS}; color: {INK}; -webkit-print-color-adjust: exact; pr
 
 .sec {{ font-size: 9.4px; font-weight: 400; color: {INK2}; margin-bottom: 4px }}
 h1 {{ font-size: 20.5px; line-height: 1.22; color: {INK}; font-weight: 700; letter-spacing: -.25px; margin-bottom: 9px }}
-h3 {{ font-size: 11.2px; color: {HOUSE}; font-weight: 700; margin: 14px 0 5px; letter-spacing: -.05px }}
+h3 {{ font-size: 11.2px; color: {INK}; font-weight: 700; margin: 14px 0 5px; letter-spacing: -.05px }}
 h3:first-child {{ margin-top: 0 }}
-.stand {{ font-family: {SERIF}; font-size: 11.8px; line-height: 1.5; color: {INK2}; margin-bottom: 16px; font-style: italic }}
-.prose {{ font-family: {SERIF}; font-size: 10.5px; line-height: 1.6; color: {INK}; hyphens: auto; -webkit-hyphens: auto; text-align: left }}
+.stand {{ font-size: 11.6px; line-height: 1.5; color: {INK2}; margin-bottom: 16px }}
+.prose {{ font-size: 10.2px; line-height: 1.6; color: {INK}; hyphens: auto; -webkit-hyphens: auto; text-align: left }}
 .prose p {{ margin-bottom: 9px }}
 .prose p:last-child {{ margin-bottom: 0 }}
 .prose b {{ color: {INK}; font-weight: 700 }}
@@ -95,7 +94,7 @@ h3:first-child {{ margin-top: 0 }}
 .ex .et {{ font-size: 9.6px; font-weight: 700; color: {INK}; line-height: 1.3 }}
 .ex .et span {{ color: {INK2}; font-weight: 400 }}
 .ex .es {{ font-size: 8.2px; color: {INK2}; margin: 2px 0 9px; line-height: 1.3 }}
-.ex .src {{ font-size: 7.4px; color: {GREY}; margin-top: 6px; line-height: 1.35 }}
+.ex .src {{ font-size: 7.6px; color: {GREY}; margin-top: 6px; line-height: 1.35 }}
 .ex svg {{ display: block; overflow: visible }}
 
 .take {{ border-top: .6px solid {RULE}; padding: 7px 0 0; font-size: 9.2px; line-height: 1.5; color: {INK} }}
@@ -122,7 +121,7 @@ table.t td.neg {{ color: {RED} }}
 table.t td.pos {{ color: {TEAL} }}
 table.t.lg {{ font-size: 9.2px }} table.t.lg td {{ padding: 5.4px 5px }}
 .chip {{ display: inline-block; padding: 1px 6px; font-size: 7.6px; font-weight: 700; letter-spacing: .4px; color: #fff; border-radius: 2px }}
-.small {{ font-size: 8px; color: {INK2}; line-height: 1.4 }}
+.small {{ font-size: 8.2px; color: {INK2}; line-height: 1.4 }}
 svg text {{ font-family: {SANS} }}
 """
 

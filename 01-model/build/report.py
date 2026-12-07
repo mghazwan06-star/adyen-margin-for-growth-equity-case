@@ -103,41 +103,22 @@ def logo_svg(width):
 
 def p_cover(g):
     mark("cover")
-    cell = lambda a, b, big=False: (f'<div style="padding:12px 0 10px;border-top:2px solid {INK}">'
-                                    f'<div style="font-size:9.4px;color:{INK2}">{a}</div>'
-                                    f'<div style="font-size:{22 if big else 19}px;font-weight:700;color:{HOUSE if big else INK};'
-                                    f'margin-top:3px">{b}</div></div>')
-    finds = [(f"The price implies {p(g['ci'])} volume growth a year to 2031; we forecast {p(g['cb'])}.", "Thesis 1, F1"),
-             (f"{p(g['f2'], 0)} of the take-rate fall is volume tiering, and the tiers pay back {N('be_x'):.1f} times.", "Thesis 2, F2–F3"),
-             (f"{p(g['f4'], 0)} of the 2026 margin cut is recurring; we model {p(N('m31'), 0)} by 2031, not 55%.", "Thesis 3, F4")]
-    keys = (f'<div style="margin-top:56px;font-size:9.4px;color:{INK2};margin-bottom:6px">Key findings</div>'
-            f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px">' + "".join(
-                f'<div style="border-top:.9px solid {INK};padding-top:9px;font-family:{SERIF};font-size:12.4px;line-height:1.45;'
-                f'color:{INK}">{t}<div style="font-family:{SANS};font-size:8.6px;color:{GREY};margin-top:6px">{w}</div></div>'
-                for t, w in finds) + "</div>")
-    strip = (f'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0 22px">' +
-             cell("Rating", esc(g["rating"]), True) + cell("Target price", e(g["target"])) +
-             cell(f"Share price, {DATE}", e(g["price"], 2)) + cell("Upside to target", p(g["up"], 1, True)) + "</div>")
     body = (
         f'<section class="page">'
         f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:40px;display:flex;justify-content:space-between;'
         f'font-size:10px;color:{INK2};padding-bottom:10px;border-bottom:.9px solid {INK}">'
-        f'<div><b style="color:{INK}">Equity research</b> | Initiation of coverage | Payments</div><div>{DATE}</div></div>'
-        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:200px;text-align:center">'
-        f'{logo_svg(300)}'
-        f'<div style="font-size:15px;color:{INK2};margin-top:30px">Adyen N.V. | Euronext Amsterdam: ADYEN | Payments infrastructure, Netherlands</div>'
-        f'</div>'
-        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:470px">'
-        f'<div style="font-size:44px;font-weight:700;color:{INK};letter-spacing:-.8px;line-height:1.08">Margin for growth</div>'
-        f'<div style="font-family:{SERIF};font-size:19px;line-height:1.4;color:{INK2};margin:14px 0 34px;max-width:600px">'
-        f'Priced for a slowdown that Adyen\'s own numbers do not show</div>' + strip +
-        f'<div style="font-size:10px;color:{INK2};margin-top:10px">Base-case DCF {e(g["vps"])}; bear {e(g["bear"])}, '
-        f'bull {e(g["bull"])}; target weighted 30/50/20. Prices at the close of {DATE}.</div>' + keys + '</div>'
-        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;bottom:46px;display:flex;justify-content:space-between;'
-        f'align-items:flex-end;border-top:.6px solid {RULE};padding-top:12px;font-size:9.6px;line-height:1.55;color:{INK2}">'
-        f'<div><b style="color:{INK};font-size:11px">Muhammad Ghazwan</b><br>Equity research analyst (independent)<br>'
-        f'BSc Economics and Business Economics (Finance), University of Amsterdam</div>'
-        f'<div style="text-align:right">Model, data and method<br>{REPO}</div></div>'
+        f'<div>Equity research | Initiation of coverage</div><div>{DATE}</div></div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:300px;text-align:center">'
+        f'{logo_svg(260)}'
+        f'<div style="font-size:12px;color:{INK2};margin-top:26px">Adyen N.V. | Euronext Amsterdam: ADYEN</div></div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:600px;text-align:center">'
+        f'<div style="font-size:40px;font-weight:700;color:{INK};letter-spacing:-.6px;line-height:1.1">Margin for growth</div>'
+        f'<div style="font-size:16px;line-height:1.45;color:{INK2};margin-top:12px">'
+        f'Priced for a slowdown that Adyen\'s own numbers do not show</div>'
+        f'<div style="font-size:13px;color:{INK};margin-top:40px"><b>{esc(g["rating"])}</b> &nbsp;|&nbsp; Target price '
+        f'{e(g["target"])} &nbsp;|&nbsp; Share price {e(g["price"], 2)}</div></div>'
+        f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;bottom:46px;border-top:.6px solid {RULE};padding-top:12px;'
+        f'font-size:10px;line-height:1.55;color:{INK2}"><b style="color:{INK}">Muhammad Ghazwan</b><br>University of Amsterdam</div>'
         f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;bottom:22px;font-size:8px;color:{GREY}">'
         f'Independent student research, not affiliated with Adyen N.V. Not investment advice; see the disclosures on the last page.</div>'
         f'</section>')
@@ -151,8 +132,8 @@ def p_front(g):
     yrs = ["FY26E", "FY27E", "FY28E", "FY29E", "FY30E", "FY31E"]
     b, pr = fc(5)[1:], rv(8)
     ch = line_chart(430, 250, yrs, [
-        {"ys": b, "c": HOUSE, "w": 2.2, "dots": [5], "end": f"Our base: {p(g['cb'])} a year"},
-        {"ys": pr, "c": BRONZE, "w": 2.2, "dots": [5], "end": f"Price-implied: {p(g['ci'])}"}],
+        {"ys": b, "c": HOUSE, "w": 2.2, "dots": [5], "end": f"Our base case: {p(g['cb'])} a year"},
+        {"ys": pr, "c": BRONZE, "w": 2.2, "dots": [5], "end": f"Price-implied: {p(g['ci'])} a year"}],
         1500, 4500, [1500, 2500, 3500, 4500], lambda v: f"{v:,.0f}", right=128, shade=(b, pr, BRONZE_L))
     ev = g["ev"]
     eb = fc(12)
@@ -211,7 +192,7 @@ def p_front(g):
            ch, "Forecast and Reverse DCF tabs, adyen-model.xlsx. FY2026E is common to both paths."))
     band = (f'<div style="position:absolute;left:{M_L}px;right:{M_R}px;top:30px;display:flex;justify-content:space-between;'
             f'align-items:flex-end;padding-bottom:12px;border-bottom:2px solid {INK}">'
-            f'<div><div style="font-size:9.4px;color:{INK2}">Equity research | Payments | Initiation of coverage</div>'
+            f'<div><div style="font-size:9.4px;color:{INK2}">Equity research | Initiation of coverage</div>'
             f'<div style="font-size:34px;font-weight:700;color:{INK};letter-spacing:-.5px;margin-top:6px;line-height:1">Adyen N.V.</div>'
             f'<div style="font-size:10px;color:{INK2};margin-top:6px">Euronext Amsterdam: ADYEN. Payments infrastructure, Netherlands</div></div>'
             f'<div style="text-align:right;font-size:9.4px;color:{INK2};line-height:1.6">{DATE}<br>'
@@ -410,7 +391,7 @@ def p_f1(g):
     b, pr = fc(5)[1:], rv(8)
     ch = line_chart(CW, 200, yrs, [
         {"ys": b, "c": HOUSE, "w": 2.4, "dots": list(range(6)), "end": f"Our base case: {p(g['cb'])} a year"},
-        {"ys": pr, "c": BRONZE, "w": 2.4, "dots": list(range(6)), "end": f"What {e(g['price'])} needs: {p(g['ci'])} a year"}],
+        {"ys": pr, "c": BRONZE, "w": 2.4, "dots": list(range(6)), "end": f"Price-implied: {p(g['ci'])} a year"}],
         1500, 4500, [1500, 2000, 2500, 3000, 3500, 4000, 4500], lambda v: f"{v:,.0f}", right=190, shade=(b, pr, BRONZE_L))
     yy = ["FY27E", "FY28E", "FY29E", "FY30E", "FY31E"]
     gr = [(("Volume growth, base case", *[p(v) for v in fc(6)[2:]]), ""),
@@ -1020,7 +1001,7 @@ def p_reco(g):
     out = ""
     for k, who, head_, why, mind, ev in blocks:
         out += (f'<div style="display:grid;grid-template-columns:34px 1fr;gap:14px;padding:12px 0 14px;border-top:.9px solid {INK}">'
-                f'<div style="font-size:22px;font-weight:700;color:{HOUSE};line-height:1">{k}</div><div>'
+                f'<div style="font-size:22px;font-weight:700;color:{INK};line-height:1">{k}</div><div>'
                 f'<div class="sec" style="margin-bottom:2px">{who}</div>'
                 f'<div style="font-size:14px;font-weight:700;color:{INK};margin-bottom:7px">{head_}</div>' +
                 row(prose("<ul>" + "".join(f"<li>{x}</li>" for x in why) + "</ul>"),
