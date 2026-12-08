@@ -79,12 +79,14 @@ The thresholds (±5 points, 60%, 50%) are judgement, set before the data. If one
 | When | Output |
 | --- | --- |
 | 7 Dec | Facts verified; Phases 1–4 built (first version) |
-| 8 Dec | Scope cut: model rebuilt (15 tabs), report shrunk, repo docs rewritten |
-| 9 Dec–25 Jan | Learn and rebuild each tab by hand; interview practice on every number |
+| 8 Dec | Scope cut (15-tab model); report and GitHub redesigned; report on GitHub Pages |
+| 9–14 Dec | Loose ends: social preview, pinned repo |
+| Dec–Jan | Learn the model well enough to defend every number; rebuild WACC, DCF and reverse DCF by hand |
 | 26 Jan–5 Feb | Workbook checked in Excel; consensus recorded; preview drafted |
 | **~6 Feb** | **Preview locked and committed. Not edited afterwards.** |
 | 11 Feb | Adyen H2 2026 results and 2027 objectives |
-| By 13 Feb | Reaction note, model update, CV line finalised |
+| By 13 Feb | Reaction note, model and report updated |
+| 14–20 Feb | CV line, portfolio card, one-page summary |
 
 ## Rules
 
