@@ -2,6 +2,23 @@
 
 Every step below is a standard analyst tool you can rebuild in a blank Excel file. Tab names refer to [`01-model/adyen-model.xlsx`](../01-model/adyen-model.xlsx). Figures are as at 7 December 2026.
 
+## The question and the rules
+
+**Has Adyen traded margin for growth, and does a share price down 37% in a year already price that in?** The project works out what today's price assumes, checks whether that is too cautious or too generous, and puts its own FY2026 forecasts on the record before Adyen reports on 11 February 2027.
+
+Each finding is a number compared with a benchmark, and the rule that turns it into a verdict was written on 7 December 2026, **before** the data was collected. The thresholds are judgement; if one proves badly chosen, the report says so rather than moving it.
+
+| # | Finding | Rule (set before the data) | Tab |
+| --- | --- | --- | --- |
+| **F1** | Volume growth a year to FY2031 that today's price implies, against our base case | Implied ≥5 points below base → **Buy**; within ±5 → **Hold**; ≥5 above → **Sell** | Reverse DCF |
+| **F2** | Share of the take-rate fall from changes inside segments, against segment mix | Inside segments ≥60% → **tiering-driven**: model a take rate that keeps falling | Yield bridge |
+| **F3** | Extra volume needed to repay 1 bp of price, against existing-merchant growth | Growth above the hurdle → tiers **pay**, keep them; below → tighten | Pricing break-even |
+| **F4** | Share of the 2025 → 2026 margin fall that is recurring | Recurring >50% → **margin risk**: no return to 55%+ in the base case | Costs |
+| **F5** | Interest on merchants' money as a share of pre-tax profit | Material → value it as its own line; own cash (not total cash) in the bridge | History, Forecast, DCF |
+| **F6** | Our FY2026 forecasts against actuals, and against consensus | Beat consensus on ≥2 of 4 metrics → edge shown; otherwise say where the model was wrong | February call |
+
+**Working rules:** every number is sourced in [sources.md](../sources.md) or labelled as our estimate; the share price is pulled on the day; net cash excludes merchant funds; "take rate" is net revenue ÷ processed volume, Adyen's own definition; consensus and peer data are labelled secondary; the verdict and target are written last, from the model.
+
 ## 1. History (tab: History)
 
 Fifteen half-years of Adyen's reported figures, H1 2019 to H1 2026, typed from the shareholder letters with a source ID in row 5. Volume, net revenue, costs, cash and headcount are inputs (blue). Everything else is a formula, including EBITDA, take rate, growth and cost per € bn.

@@ -6,5 +6,6 @@ __pycache__/
 # Raw filings are large; list them in sources.md instead
 data/raw/*.pdf
 
-# Private working tracker (kept locally, not published)
+# Private working files (kept locally, not published)
 PROGRESS.md
+PLAN.md

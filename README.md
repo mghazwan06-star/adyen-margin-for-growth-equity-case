@@ -31,7 +31,7 @@ At €848 (7 Dec 2026) the share price assumes Adyen's processed volume grows **
 
 ## Results at a glance
 
-Each finding is one number against a benchmark, with a decision rule written in [PLAN.md](PLAN.md) **before** the data came in.
+Each finding is one number against a benchmark, with a decision rule written **before** the data came in ([the rules](appendix/method.md#the-question-and-the-rules)).
 
 | | Question | Result | Rule, set first → verdict | Where |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Before Adyen reports on 11 February 2027, I lock my FY2026 forecasts for net rev
 ### How I worked
 
 1. **Check the facts.** Every claim the project rests on, against Adyen's own documents; two widely repeated claims failed. [Fact check](appendix/phase-0-verification.md)
-2. **Set the rules first.** Six findings, each with a benchmark and a decision rule written before the data. [PLAN.md](PLAN.md)
+2. **Set the rules first.** Six findings, each with a benchmark and a decision rule written before the data. [The rules](appendix/method.md#the-question-and-the-rules)
 3. **Build the history.** 15 half-years from Adyen's shareholder letters, every input with a source ID. [Data](data/) · [Method §1](appendix/method.md#1-history-tab-history)
 4. **Diagnose.** Take-rate bridge (F2), tiering break-even (F3), margin walk (F4), interest share (F5). [Method §2–§4](appendix/method.md#2-why-the-take-rate-fell-f2-tab-yield-bridge)
 5. **Value it.** Company-level forecast, CAPM WACC, FCFF DCF, reverse DCF (F1), scenarios and comparables. [Model guide](01-model/README.md)
@@ -198,10 +198,9 @@ Fifteen tabs, live formulas, blue inputs and a Checks tab that must read OK. Tab
 | --- | --- | --- | --- |
 | Report | [PDF, 20 pages](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) · [page guide](report/README.md) | Rating, six findings, valuation, risks, recommendations | 20 min |
 | Model | [Excel](01-model/adyen-model.xlsx) · [model guide](01-model/README.md) | 15 tabs from history to target; 12 checks | browse |
-| Method | [method.md](appendix/method.md) | How every number is built, step by step | 15 min |
+| Method | [method.md](appendix/method.md) | The question, the decision rules, and how every number is built | 15 min |
 | Checks | [check scripts](01-model/check/README.md) | Independent rebuild of the DCF; full recalculation | 5 min |
 | Fact check | [phase-0-verification.md](appendix/phase-0-verification.md) | Each founding claim against Adyen's documents | 5 min |
-| Plan and rules | [PLAN.md](PLAN.md) | The question, findings, decision rules and scope | 5 min |
 | February call | [preview](03-earnings-call/preview.md) · [reaction](03-earnings-call/reaction.md) | Forecasts locked before results, scored after | 5 min |
 | Data | [data/](data/) | Adyen's letters as text, the 15-half history, peers, weekly prices | browse |
 | Sources | [sources.md](sources.md) | Every source with link, date read and primary or secondary | browse |

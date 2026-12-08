@@ -260,7 +260,7 @@ def p_contents(g):
                 f'<div><div class="sec" style="color:{INK};font-weight:700">How this report works</div>{how}</div>', cols="1fr 1fr") +
             gap() +
             ex("Findings scorecard", "Each finding, its result and the decision rule written in the plan before the data",
-               sc_, "Cover tab of adyen-model.xlsx; PLAN.md (decision rules, set 7 Dec 2026).") + gap("s") +
+               sc_, "Cover tab of adyen-model.xlsx; decision rules in appendix/method.md (set 7 Dec 2026).") + gap("s") +
             take("Three actions", [
                 f"<b>Investors:</b> {esc(g['rating'])}, target {e(g['target'])}. The call turns Hold if the 2027 objectives imply "
                 f"volume growth below {p(N('rv_hold'))} a year.",
