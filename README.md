@@ -2,6 +2,8 @@
 
 # Adyen: has it traded margin for growth, and is that already in the price?
 
+[![Report](https://img.shields.io/badge/report-PDF%2C%2020%20pages-1f2a44)](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) ![Rating](https://img.shields.io/badge/rating-Buy%20%E2%82%AC1%2C084-0abf53) ![Model](https://img.shields.io/badge/model-15%20tabs%2C%2012%20checks-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
 **An equity research case on Adyen N.V.** · Muhammad Ghazwan, BSc Economics and Business Economics (Finance), University of Amsterdam · Dec 2026 to Feb 2027 · *Independent student project, not affiliated with Adyen, not investment advice.*
 
 **Adyen gave up margin to grow faster, and the share price fell 37% in a year. I worked out what growth today's price assumes, explained why the take rate is falling and where the margin went, valued the company three ways, and put my FY2026 forecasts on the record before Adyen reports on 11 February 2027.**
@@ -158,18 +160,6 @@ Before Adyen reports on 11 February 2027, I lock my FY2026 forecasts for net rev
 6. **Check it twice.** A plain-Python rebuild that must match the workbook to the cent, and a formula engine that recalculates every cell. [Checks](01-model/check/README.md)
 7. **Write it up and go on the record.** The 20-page report, then forecasts locked before the results. [Report](report/) · [February call](03-earnings-call/)
 
-### Decisions I made
-
-| Date | Decision | Why |
-| --- | --- | --- |
-| 7 Dec | Six findings, each with a rule set before the data | To stop the answer bending toward a view |
-| 7 Dec | Rejected two widely quoted claims (a "€48m" tiering cost, "first tiered pricing") | Neither appears in Adyen's documents |
-| 7 Dec | Measured interest against pre-tax profit, not EBITDA | Finance income sits below EBITDA |
-| 7 Dec | Base-case margin 53% by 2031, not 55% | F4 found the cut mostly recurring; Adyen withdrew the 55% objective |
-| 7 Dec | Froze the base-case volume path after seeing the first value | Not to tune the base case to the answer; doubt goes into the bear case |
-| 8 Dec | Cut the model to 15 tabs and the report to 20 pages | Every number should be one I can rebuild in Excel and defend |
-| 8 Dec | Removed Adyen from its own peer median | Found in an audit; the median moved from 8.3x to 8.0x |
-
 ### Limits, stated plainly
 
 - Public data only: no management access, no merchant-level data, and Adyen does not publish its tier schedules.
@@ -192,6 +182,30 @@ WACC (CAPM, SLOPE beta) ──► DCF ──► value per share ──► Scenar
 
 Fifteen tabs, live formulas, blue inputs and a Checks tab that must read OK. Tab by tab: [model guide](01-model/README.md).
 
+## Repository map
+
+```
+.
+├── report/             20-page equity research PDF, page previews, exhibit images
+├── 01-model/           adyen-model.xlsx (15 tabs) · build/ scripts · check/ independent rebuild
+├── appendix/           method.md (rules and every number's build) · fact check
+├── data/               extracted letters (text), 15-half history, peers, weekly prices
+├── 03-earnings-call/   FY2026 forecasts locked before 11 Feb 2027, scored after
+└── sources.md          every source: link, date read, primary or secondary
+```
+
+## Reproduce it
+
+```bash
+pip install -r requirements.txt
+python3 01-model/build/build_model.py                 # workbook from data/extracted/
+python3 01-model/check/dcf_check.py                   # independent rebuild must match to the cent
+python3 01-model/check/recalc_values.py values.json   # recalculate every cell
+python3 01-model/build/report.py values.json          # PDF (needs Google Chrome)
+```
+
+The Adyen PDFs in `data/raw/` are not committed (size); [sources.md](sources.md) links each one.
+
 ## The full evidence trail
 
 | | Read | What you will find | Time |
@@ -208,3 +222,7 @@ Fifteen tabs, live formulas, blue inputs and a Checks tab that must read OK. Tab
 ## How this connects to my other projects
 
 Three projects look at European payments from three sides: the **user** ([Revolut](https://github.com/mghazwan06-star/revolut-investing-strategy-case)), the **company** (this one) and the **market** (Wero, upcoming). User behaviour drives volume; volume times the take rate a company keeps drives value; the rules of the market decide both.
+
+---
+
+Code is [MIT-licensed](LICENSE). To cite this work, see [CITATION.cff](CITATION.cff). Independent student project: not affiliated with Adyen, not investment advice.
