@@ -1,0 +1,5 @@
+# Python 3.10+
+openpyxl>=3.1      # build the workbook
+formulas>=1.2      # recalculate every cell (01-model/check/recalc_values.py)
+pymupdf>=1.23      # optional: export report exhibits as PNG
+# The PDF is printed by headless Google Chrome (path set in 01-model/build/report.py)
