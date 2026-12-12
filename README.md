@@ -2,7 +2,7 @@
 
 # Adyen: has it traded margin for growth, and is that already in the price?
 
-[![Report](https://img.shields.io/badge/report-PDF%2C%2020%20pages-1f2a44)](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) ![Rating](https://img.shields.io/badge/rating-Buy%20%E2%82%AC1%2C084-0abf53) ![Model](https://img.shields.io/badge/model-15%20tabs%2C%2012%20checks-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![Report](https://img.shields.io/badge/report-PDF%2C%2018%20pages-1f2a44)](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) ![Rating](https://img.shields.io/badge/rating-Buy%20%E2%82%AC1%2C084-0abf53) ![Model](https://img.shields.io/badge/model-17%20tabs%2C%2013%20checks-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **An equity research case on Adyen N.V.** · Muhammad Ghazwan, BSc Economics and Business Economics (Finance), University of Amsterdam · Dec 2026 to Feb 2027 · *Independent student project, not affiliated with Adyen, not investment advice.*
 

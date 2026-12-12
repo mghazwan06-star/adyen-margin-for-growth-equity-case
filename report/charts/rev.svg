@@ -452,11 +452,11 @@
 <path transform="matrix(.00007874016,0,0,.00007874016,40.868188,52.374879)" stroke-width="28575" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#a86b1f" d="M0 21807 331874 152327H662074L1004974 110707 1335174 72607 1665374 34507 2004037 0"/>
 </g>
 <g clip-path="url(#clip_18)">
-<use data-text="2" xlink:href="#font_19_3" transform="matrix(6,0,0,-6,33.49067,147.492)" fill="#ffffff"/>
-<use data-text="," xlink:href="#font_19_1" transform="matrix(6,0,0,-6,36.49067,147.492)" fill="#ffffff"/>
-<use data-text="3" xlink:href="#font_19_4" transform="matrix(6,0,0,-6,38.48867,147.492)" fill="#ffffff"/>
-<use data-text="6" xlink:href="#font_19_7" transform="matrix(6,0,0,-6,41.48867,147.492)" fill="#ffffff"/>
-<use data-text="4" xlink:href="#font_19_5" transform="matrix(6,0,0,-6,44.48867,147.492)" fill="#ffffff"/>
+<use data-text="2" xlink:href="#font_19_3" transform="matrix(6,0,0,-6,33.49067,131.172)" fill="#16191b"/>
+<use data-text="," xlink:href="#font_19_1" transform="matrix(6,0,0,-6,36.49067,131.172)" fill="#16191b"/>
+<use data-text="3" xlink:href="#font_19_4" transform="matrix(6,0,0,-6,38.48867,131.172)" fill="#16191b"/>
+<use data-text="6" xlink:href="#font_19_7" transform="matrix(6,0,0,-6,41.48867,131.172)" fill="#16191b"/>
+<use data-text="4" xlink:href="#font_19_5" transform="matrix(6,0,0,-6,44.48867,131.172)" fill="#16191b"/>
 </g>
 <g clip-path="url(#clip_20)">
 <use data-text="2" xlink:href="#font_19_3" transform="matrix(6,0,0,-6,59.79035,137.41199)" fill="#ffffff"/>

@@ -136,6 +136,16 @@ def point_label(ser, idx, fmt, pos="r", sz=800, color=INK, bold=True, name=False
     ser.dLbls = d
 
 
+def override_label(ser, idx, color=None, hide=False, fmt="#,##0", sz=750):
+    """Change one point's label inside an all-points label list: recolour it, or hide it."""
+    lb = DataLabel(idx=idx)
+    _flags(lb, not hide)
+    lb.numFmt = fmt
+    lb.txPr = rt(sz, True, color or INK)
+    lb.spPr = GraphicalProperties(noFill=True, ln=LineProperties(noFill=True))
+    ser.dLbls.dLbl = list(ser.dLbls.dLbl or []) + [lb]
+
+
 def colour_points(ser, colours):
     for i, c in enumerate(colours):
         ser.dPt.append(DataPoint(idx=i, spPr=fill_props(c)))
@@ -229,6 +239,7 @@ def build(wb, M):
     s.graphicalProperties = fill_props(HOUSE)
     colour_points(s, [GREY] + [HOUSE] * 6)
     labels(s, "#,##0", "inEnd", 650, "FFFFFF", True)
+    override_label(s, 0, INK, sz=650)                 # the grey reported bar takes a dark label
     style_cat(bar.x_axis, 700)
     style_val(bar.y_axis, "#,##0", 0, 8000, 2000, 750)
     ln = LineChart()
@@ -258,6 +269,7 @@ def build(wb, M):
     style_line(ch.series[1], BRONZE, 2.5)
     labels(ch.series[0], "#,##0", "t", 750, HOUSE, True)
     labels(ch.series[1], "#,##0", "b", 750, BRONZE, True)
+    override_label(ch.series[1], 0, hide=True)        # both lines start at the same point: label it once
     style_cat(ch.x_axis)
     style_val(ch.y_axis, "#,##0", 1500, 4500, 500)
     slot("gap", "E3 · Processed volume: our base case against the path today's price implies (€ bn)",
@@ -407,7 +419,7 @@ def build(wb, M):
     r = start("E8 · Finance income as % of pre-tax profit, half-years", "History row 65 (finance income ÷ pre-tax profit).")
     M.header(d, r, ["Half-year", "Finance income ÷ pre-tax profit"])
     for k in range(9):
-        txt(f"A{r + 1 + k}", HALVES[6 + k])
+        txt(f"A{r + 1 + k}", HALVES[6 + k].replace(" ", "\n"))        # two lines, so nine labels fit half a page
         link(f"B{r + 1 + k}", f"=History!{HCOL[6 + k]}65", "0.0%")
     end("fi", r + 1, r + 9)
     ch = base_chart(BarChart(), HALF_W, 7.4)
@@ -475,7 +487,10 @@ def build(wb, M):
     M.header(d, r, ["Company", "EV / EBITDA (x)"])
     for i, row_ in enumerate(range(5, 12)):
         # names wrap at their spaces so the axis labels stay readable; Adyen's row is labelled plainly
-        link(f"A{r + 1 + i}", '="Adyen"' if row_ == 11 else f'=SUBSTITUTE(Comps!A{row_}," ",CHAR(10))')
+        if row_ == 11:
+            txt(f"A{r + 1 + i}", "Adyen")                       # short label; Comps!A11 reads "Adyen, own-cash EV"
+        else:
+            link(f"A{r + 1 + i}", f'=SUBSTITUTE(Comps!A{row_}," ",CHAR(10))')
         link(f"B{r + 1 + i}", f"=Comps!I{row_}", '0.0"x"')
     end("peer", r + 1, r + 7)
     ch = base_chart(BarChart(), HALF_W, 7.4)

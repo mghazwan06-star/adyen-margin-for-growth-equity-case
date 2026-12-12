@@ -899,7 +899,11 @@ TAB_MAP = [("Cover", "Rating, target, the six findings, tab map"), ("Assumptions
 
 
 def p_appx_model(g):
-    checks = [(S("Checks", f"A{r}"), S("Checks", f"B{r}")) for r in range(5, 17) if S("Checks", f"A{r}")]
+    checks = []                       # every check row, however many there are (they run from row 5 to the first blank)
+    r = 5
+    while S("Checks", f"A{r}"):
+        checks.append((S("Checks", f"A{r}"), S("Checks", f"B{r}")))
+        r += 1
     ck = table(["Check", "Result"], [((f'<span style="white-space:normal">{esc(a)}</span>', f"<b>{b}</b>"), "")
                                      for a, b in checks], wrap=(0,), widths=["92%", "8%"])
     rows = []

@@ -78,32 +78,35 @@ def main():
         src = tmp / "model.xlsx"
         shutil.copy(XLSX, src)
         outdir = Path(tempfile.mkdtemp(dir=HERE))          # Excel may write here (it may not write to /private/tmp)
-        pdf = outdir / "charts.pdf"
-        copy = outdir / "recalc.xlsx"
-        excel_export(src, pdf, copy)
-        made = sorted(outdir.glob("recalc*"))
-        print("files Excel wrote:", [p.name for p in outdir.iterdir()])
-        if made:
-            shutil.copy(made[0], EXCEL_COPY)
-        doc = fitz.open(pdf)
-        pages = {}
-        for pg in doc:
+        try:
+            pdf = outdir / "charts.pdf"
+            copy = outdir / "recalc.xlsx"
+            excel_export(src, pdf, copy)
+            made = sorted(outdir.glob("recalc*"))
+            print("files Excel wrote:", [p.name for p in outdir.iterdir()])
+            if made:
+                shutil.copy(made[0], EXCEL_COPY)
+            doc = fitz.open(pdf)
+            pages = {}
+            for pg in doc:
+                for sl in slots:
+                    if pg.search_for(sl["heading"][:30]):
+                        pages.setdefault(sl["key"], pg.number)
+            missing = [s["key"] for s in slots if s["key"] not in pages]
+            if missing:
+                sys.exit(f"charts not found in Excel's PDF: {missing}")
+            sizes = {}
             for sl in slots:
-                if pg.search_for(sl["heading"][:30]):
-                    pages.setdefault(sl["key"], pg.number)
-        missing = [s["key"] for s in slots if s["key"] not in pages]
-        if missing:
-            sys.exit(f"charts not found in Excel's PDF: {missing}")
-        sizes = {}
-        for sl in slots:
-            pg = doc[pages[sl["key"]]]
-            box = chart_box(pg, sl["heading"])
-            pg.get_pixmap(dpi=600, clip=box).save(OUT / f"{sl['key']}.png")
-            pg.set_cropbox(box)
-            (OUT / f"{sl['key']}.svg").write_text(pg.get_svg_image(text_as_path=True))
-            sizes[sl["key"]] = [round(box.width, 2), round(box.height, 2)]
-        (OUT / "sizes.json").write_text(json.dumps(sizes, indent=1))
-        shutil.rmtree(outdir)
+                pg = doc[pages[sl["key"]]]
+                box = chart_box(pg, sl["heading"])
+                pg.get_pixmap(dpi=600, clip=box).save(OUT / f"{sl['key']}.png")
+                pg.set_cropbox(box)
+                (OUT / f"{sl['key']}.svg").write_text(pg.get_svg_image(text_as_path=True))
+                sizes[sl["key"]] = [round(box.width, 2), round(box.height, 2)]
+            (OUT / "sizes.json").write_text(json.dumps(sizes, indent=1))
+        finally:
+            shutil.rmtree(outdir, ignore_errors=True)   # never leave a temp folder in the repo
+
     print(f"exported {len(slots)} Excel charts to {OUT.relative_to(ROOT)} (svg + 600 dpi png)")
 
 
