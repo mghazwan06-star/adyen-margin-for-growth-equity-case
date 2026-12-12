@@ -1,5 +1,7 @@
 # Python 3.10+
-openpyxl>=3.1      # build the workbook
+openpyxl>=3.1      # build the workbook, its Charts and Chart data tabs
 formulas>=1.2      # recalculate every cell (01-model/check/recalc_values.py)
-pymupdf>=1.23      # optional: export report exhibits as PNG
-# The PDF is printed by headless Google Chrome (path set in 01-model/build/report.py)
+pymupdf>=1.23      # crop Excel's charts to SVG/PNG (render_charts.py); page and exhibit previews
+# Not pip packages:
+# - Microsoft Excel for Mac: recalculates the workbook and prints its charts (01-model/build/render_charts.py)
+# - Google Chrome: prints the report PDF (path set in 01-model/build/report.py)

@@ -10,7 +10,7 @@ Locked on: ____ · Commit hash: ____ · Share price on lock date: ____ (source, 
 | --- | --- | --- | --- | --- |
 | Net revenue (€m) | | | | |
 | Processed volume (€bn) | | | | |
-| Effective yield (bps) | | | | |
+| Take rate (bps) | | | | |
 | EBITDA margin (%) | | | | |
 | Capex (% of net revenue) | | | | |
 
