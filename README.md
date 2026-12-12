@@ -23,7 +23,7 @@ At €848 (7 Dec 2026) the share price assumes Adyen's processed volume grows **
 - **Margin:** 53% of the 2026 margin cut is recurring cost, so we model 53% by 2031, not 55%.
 - **Interest:** a fifth of pre-tax profit is interest on merchants' money, forecast on its own line.
 
-**[Read the report (PDF, 20 pages)](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf)**
+**[Read the report (PDF, 18 pages)](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf)**
 
 [Excel model](01-model/adyen-model.xlsx) · [Method](appendix/method.md) · [FY2026 preview](03-earnings-call/preview.md)
 
@@ -54,8 +54,8 @@ Each finding is one number against a benchmark, with a decision rule written **b
 
 | You are | Read | Time |
 | --- | --- | --- |
-| Equity research, banking, corporate finance | [Report](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) pages 1–4, then 6 and 12–15 → [Excel model](01-model/adyen-model.xlsx) (Cover, Forecast, DCF, Reverse DCF) | 15 min |
-| Fintech strategy or payments | [Report](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) pages 7–9 and 17 → [take-rate bridge](#why-the-take-rate-is-falling-f2-f3) → [recommendations](#recommendations) | 10 min |
+| Equity research, banking, corporate finance | [Report](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) pages 1–4, then 5 and 11–14 → [Excel model](01-model/adyen-model.xlsx) (Cover, Forecast, DCF, Reverse DCF) | 15 min |
+| Fintech strategy or payments | [Report](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) pages 6–8 and 16 → [take-rate bridge](#why-the-take-rate-is-falling-f2-f3) → [recommendations](#recommendations) | 10 min |
 | Want to check the numbers | [Method](appendix/method.md) → [model guide](01-model/README.md) → [independent check](01-model/check/README.md) | 15 min |
 
 **Jump to:** [Why now](#why-it-matters-now) · [F1 price](#what-the-price-implies-f1) · [F2–F3 take rate](#why-the-take-rate-is-falling-f2-f3) · [F4 margin](#where-the-margin-went-f4) · [F5 interest](#interest-on-merchants-money-f5) · [Valuation](#valuation) · [Recommendations](#recommendations) · [February call](#the-february-call-f6) · [How I worked](#how-i-worked) · [Evidence trail](#the-full-evidence-trail)
@@ -130,7 +130,7 @@ Adyen holds about €7.5bn of merchants' money in transit and earns interest on 
 
 **Comparables:** five listed payment peers trade at a median 8.0x LTM EBITDA; Adyen trades at 16.9x on its own cash. Applied to Adyen, the peer multiple gives €471, roughly what it is worth if it stopped growing.
 
-<img src="report/exhibits/comps.png" alt="EV/EBITDA against consensus revenue growth: Adyen at 16.9x with far higher growth than peers at 6 to 9x" width="560">
+<img src="report/exhibits/comps.png" alt="Payment peers table: peers at 7.5x to 9.3x LTM EBITDA with a median of 8.0x; Adyen at 16.9x on its own cash" width="560">
 
 How it is built: [method §6–§10](appendix/method.md#6-discount-rate-tab-wacc).
 
@@ -158,7 +158,7 @@ Before Adyen reports on 11 February 2027, I lock my FY2026 forecasts for net rev
 4. **Diagnose.** Take-rate bridge (F2), tiering break-even (F3), margin walk (F4), interest share (F5). [Method §2–§4](appendix/method.md#2-why-the-take-rate-fell-f2-tab-yield-bridge)
 5. **Value it.** Company-level forecast, CAPM WACC, FCFF DCF, reverse DCF (F1), scenarios and comparables. [Model guide](01-model/README.md)
 6. **Check it twice.** A plain-Python rebuild that must match the workbook to the cent, and a formula engine that recalculates every cell. [Checks](01-model/check/README.md)
-7. **Write it up and go on the record.** The 20-page report, then forecasts locked before the results. [Report](report/) · [February call](03-earnings-call/)
+7. **Write it up and go on the record.** The 18-page report, then forecasts locked before the results. [Report](report/) · [February call](03-earnings-call/)
 
 ### Limits, stated plainly
 
@@ -186,7 +186,7 @@ Fifteen tabs, live formulas, blue inputs and a Checks tab that must read OK. Tab
 
 ```
 .
-├── report/             20-page equity research PDF, page previews, exhibit images
+├── report/             18-page equity research PDF, page previews, exhibit images
 ├── 01-model/           adyen-model.xlsx (15 tabs) · build/ scripts · check/ independent rebuild
 ├── appendix/           method.md (rules and every number's build) · fact check
 ├── data/               extracted letters (text), 15-half history, peers, weekly prices
@@ -211,7 +211,7 @@ The Adyen PDFs in `data/raw/` are not committed (size); [sources.md](sources.md)
 
 | | Read | What you will find | Time |
 | --- | --- | --- | --- |
-| Report | [PDF, 20 pages](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) · [page guide](report/README.md) | Rating, six findings, valuation, risks, recommendations | 20 min |
+| Report | [PDF, 18 pages](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) · [page guide](report/README.md) | Rating, six findings, valuation, risks, recommendations | 20 min |
 | Model | [Excel](01-model/adyen-model.xlsx) · [model guide](01-model/README.md) | 15 tabs from history to target; 12 checks | browse |
 | Method | [method.md](appendix/method.md) | The question, the decision rules, and how every number is built | 15 min |
 | Checks | [check scripts](01-model/check/README.md) | Independent rebuild of the DCF; full recalculation | 5 min |
