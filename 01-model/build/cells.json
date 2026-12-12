@@ -125,7 +125,8 @@
  "cp_agg": "Comps!I12",
  "cp_val": "Comps!B15",
  "cp_vs": "Comps!B16",
+ "chart_chk": "Chart data!B194",
  "feb": "February call!B5",
- "chk": "Checks!B18",
+ "chk": "Checks!B19",
  "chk_py": "Checks!B99"
 }

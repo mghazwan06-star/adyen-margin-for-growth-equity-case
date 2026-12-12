@@ -116,9 +116,9 @@ Adyen holds about €7.5bn of merchants' money in transit and earns interest on 
 
 <img src="report/exhibits/dcf-grid.png" alt="Value per share by WACC and terminal growth; base case 1,126 euros at 9.31% and 3%" width="720">
 
-**Scenarios:** three stories move growth, take rate, margin and capex together. Weighted 30/50/20, they give the **€1,084 target**. For the price to be fair, the bear case would need about 88% probability.
+**Scenarios:** three stories move growth, take rate, margin and capex together. Weighted 30/50/20, they give the **€1,084 target**. For the price to be fair, the bear case would need about 88% probability. The football field puts every method's range side by side:
 
-<img src="report/exhibits/valuation-scenarios.png" alt="Bear 799 euros, base 1,126, bull 1,405, probability-weighted target 1,084, peer median EV/EBITDA floor 471, against a price of 848" width="720">
+<img src="report/exhibits/valuation-football-field.png" alt="Value per share by method: DCF grid 911 to 1,541 euros, scenarios 799 to 1,405, peer EV/EBITDA 449 to 525, target 1,084, share price 848" width="720">
 
 | | Value per share | vs €848 |
 | --- | --- | --- |
@@ -186,8 +186,8 @@ Fifteen tabs, live formulas, blue inputs and a Checks tab that must read OK. Tab
 
 ```
 .
-├── report/             18-page equity research PDF, page previews, exhibit images
-├── 01-model/           adyen-model.xlsx (15 tabs) · build/ scripts · check/ independent rebuild
+├── report/             18-page equity research PDF, page previews, exhibit images, charts/ (the Excel charts)
+├── 01-model/           adyen-model.xlsx (17 tabs, 11 native charts) · build/ scripts · check/ independent rebuild
 ├── appendix/           method.md (rules and every number's build) · fact check
 ├── data/               extracted letters (text), 15-half history, peers, weekly prices
 ├── 03-earnings-call/   FY2026 forecasts locked before 11 Feb 2027, scored after
@@ -200,10 +200,14 @@ Fifteen tabs, live formulas, blue inputs and a Checks tab that must read OK. Tab
 pip install -r requirements.txt
 python3 01-model/build/build_model.py                 # workbook from data/extracted/
 python3 01-model/check/dcf_check.py                   # independent rebuild must match to the cent
+python3 01-model/build/render_charts.py               # Excel prints its own charts; cropped to report/charts/ (needs Excel for Mac)
 python3 01-model/check/recalc_values.py values.json   # recalculate every cell
 python3 01-model/check/embed_values.py values.json    # save answers in the xlsx (previews show numbers)
+python3 01-model/check/excel_vs_python.py values.json # Excel's answers against the open-source engine: must be 0 differences
 python3 01-model/build/report.py values.json          # PDF (needs Google Chrome)
 ```
+
+Every chart in the report is a native Excel chart from the workbook's Charts tab, plotted from linked blocks on the Chart data tab. The report embeds Excel's own output as vector images, so each chart can be traced to the cells behind it.
 
 The Adyen PDFs in `data/raw/` are not committed (size); [sources.md](sources.md) links each one.
 
@@ -212,9 +216,9 @@ The Adyen PDFs in `data/raw/` are not committed (size); [sources.md](sources.md)
 | | Read | What you will find | Time |
 | --- | --- | --- | --- |
 | Report | [PDF, 18 pages](https://mghazwan06-star.github.io/adyen-margin-for-growth-equity-case/report/adyen-equity-research.pdf) · [page guide](report/README.md) | Rating, six findings, valuation, risks, recommendations | 20 min |
-| Model | [Excel](01-model/adyen-model.xlsx) · [model guide](01-model/README.md) | 15 tabs from history to target; 12 checks | browse |
+| Model | [Excel](01-model/adyen-model.xlsx) · [model guide](01-model/README.md) | 17 tabs from history to target; every report chart as a native Excel chart; 13 checks | browse |
 | Method | [method.md](appendix/method.md) | The question, the decision rules, and how every number is built | 15 min |
-| Checks | [check scripts](01-model/check/README.md) | Independent rebuild of the DCF; full recalculation | 5 min |
+| Checks | [check scripts](01-model/check/README.md) | Independent rebuild of the DCF; full recalculation; Excel against Python on every formula | 5 min |
 | Fact check | [phase-0-verification.md](appendix/phase-0-verification.md) | Each founding claim against Adyen's documents | 5 min |
 | February call | [preview](03-earnings-call/preview.md) · [reaction](03-earnings-call/reaction.md) | Forecasts locked before results, scored after | 5 min |
 | Data | [data/](data/) | Adyen's letters as text, the 15-half history, peers, weekly prices | browse |

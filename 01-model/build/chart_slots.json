@@ -1,0 +1,57 @@
+[
+ {
+  "key": "vol",
+  "heading": "E1 · Processed volume, FY2019 to FY2025 (€ bn)",
+  "row": 4
+ },
+ {
+  "key": "rev",
+  "heading": "E2 · Net revenue (€ m, bars; grey = reported) and EBITDA margin (line), FY2025A to FY2031E",
+  "row": 28
+ },
+ {
+  "key": "gap",
+  "heading": "E3 · Processed volume: our base case against the path today's price implies (€ bn)",
+  "row": 52
+ },
+ {
+  "key": "take",
+  "heading": "E4 · Take rate since 2019 (net revenue ÷ processed volume, bps, half-years)",
+  "row": 76
+ },
+ {
+  "key": "tbridge",
+  "heading": "E5 · What moved the take rate, H1 2025 to H1 2026 (bps)",
+  "row": 100
+ },
+ {
+  "key": "be",
+  "heading": "E6 · The break-even curve: extra volume needed to repay 1 bp of price",
+  "row": 124
+ },
+ {
+  "key": "mwalk",
+  "heading": "E7 · EBITDA margin walk, FY2025 to FY2026E (points of net revenue)",
+  "row": 148
+ },
+ {
+  "key": "fi",
+  "heading": "E8 · Finance income as a share of pre-tax profit (half-years)",
+  "row": 172
+ },
+ {
+  "key": "dcf",
+  "heading": "E9 · From cash flows to equity value (€ bn)",
+  "row": 196
+ },
+ {
+  "key": "ff",
+  "heading": "E10 · Value per share by method, with the target and the share price (€)",
+  "row": 220
+ },
+ {
+  "key": "peer",
+  "heading": "E11 · Payment peers and Adyen on EV / EBITDA (last twelve months; Adyen on own-cash EV)",
+  "row": 244
+ }
+]

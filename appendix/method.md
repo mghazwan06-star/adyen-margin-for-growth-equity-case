@@ -95,9 +95,11 @@ Five listed payment peers (secondary data, 7 Dec 2026). The peer median EV / LTM
 
 ## How the model is checked
 
-- **Checks tab**: 12 checks, and the overall line must read OK.
+- **Checks tab**: 13 checks, and the overall line must read OK. One of them is the Chart data tab's own checks, so a chart that no longer reconciles to the model fails the workbook.
 - **`01-model/check/dcf_check.py`** rebuilds the forecast, beta, WACC and DCF in plain Python from hard-coded inputs only. It also solves the three pasted values (implied growth, break-even WACC, scenario values). The value per share matches the workbook to the cent.
 - **`01-model/check/recalc_values.py`** recalculates every formula with an open-source engine; the report reads its output.
+- **`01-model/check/excel_vs_python.py`** compares that engine with Microsoft Excel's own recalculation on every formula cell; they agree on all 2,014.
+- **Charts** in the report are the workbook's own Excel charts (Charts tab), exported by `01-model/build/render_charts.py`. Nothing in the report is drawn outside Excel.
 
 ## Limits
 

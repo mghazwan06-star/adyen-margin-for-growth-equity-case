@@ -16,13 +16,17 @@ python3 01-model/check/dcf_check.py
 python3 01-model/check/recalc_values.py values.json
 ```
 
+**[`excel_vs_python.py`](excel_vs_python.py)** compares Microsoft Excel's own answers with the open-source engine's on every formula cell. `build/render_charts.py` saves the copy Excel recalculated; the two engines must agree on all of them (2,014 cells on 12 Dec 2026, no differences).
+
 **[`embed_values.py`](embed_values.py)** saves each formula's answer inside the workbook. The build writes formulas only; Excel works out the answers on opening, but Preview, Quick Look, Google Drive and GitHub do not, so without this step they show empty cells. Formulas are untouched.
 
 ## Rebuild everything
 
 ```bash
 python3 01-model/build/build_model.py                       # workbook from data/extracted/, solved values pasted
+python3 01-model/build/render_charts.py                     # Excel recalculates and prints its charts (Excel for Mac)
 python3 01-model/check/recalc_values.py values.json         # recalculate every cell
 python3 01-model/check/embed_values.py values.json          # save the answers in the xlsx so previews show numbers
+python3 01-model/check/excel_vs_python.py values.json       # Excel and Python must agree on every formula
 python3 01-model/build/report.py values.json                # report/adyen-equity-research.pdf
 ```

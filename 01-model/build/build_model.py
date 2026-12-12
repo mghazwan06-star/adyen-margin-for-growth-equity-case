@@ -31,6 +31,7 @@ CELLS = HERE / "cells.json"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "01-model" / "check"))
 import phase1_history as P1  # noqa: E402  (History, Yield bridge, Costs tabs: unchanged)
+import build_charts  # noqa: E402  (Charts and Chart data tabs)
 
 NAVY, GOLD, BLUE_T, TEAL, GREY, RED, GREEN = "1F2A44", "C9A227", "2F5597", "2E75B6", "8A8F99", "C00000", "2E7D32"
 F_HEAD = PatternFill("solid", fgColor=NAVY)
@@ -54,6 +55,8 @@ TABS = [  # name, tab colour, group, what it does
     ("Reverse DCF", TEAL, "Valuation", "F1: the growth today's price implies, and the rating rule"),
     ("Scenarios", TEAL, "Valuation", "Bear, base and bull; probabilities; the target price"),
     ("Comps", TEAL, "Valuation", "Five listed payment peers; what their multiple implies for Adyen"),
+    ("Charts", NAVY, "Exhibits", "Every chart in the report, as a native Excel chart; one per printed page"),
+    ("Chart data", NAVY, "Exhibits", "The linked data block behind each chart, with its own checks"),
     ("February call", RED, "Results", "F6: FY2026 forecasts locked before 11 Feb 2027, scored after"),
     ("Checks", GREEN, "Control", "Integrity checks; all must read OK"),
     ("Sources", GREY, "Control", "Every source: document, link, date read, primary or secondary"),
@@ -788,8 +791,10 @@ def build_cover(wb):
     put(ws, f"A{r + 3}", 123, fill=F_EST)
     put(ws, f"B{r + 3}", "Yellow = our estimate (EST), with the reason beside it", size=9, color="000000")
     put(ws, f"A{r + 4}", 123, fill=F_OUT, color="000000")
-    put(ws, f"B{r + 4}", "Green = key output", size=9, color="000000")
-    note(ws, f"A{r + 6}", "Independent student project, not investment advice. Model, data and method: "
+    put(ws, f"B{r + 4}", "Green fill = key output", size=9, color="000000")
+    put(ws, f"A{r + 5}", "=A{0}".format(r + 1), color="2E7D32")
+    put(ws, f"B{r + 5}", "Green text = link to another tab (Chart data)", size=9, color="000000")
+    note(ws, f"A{r + 7}", "Independent student project, not investment advice. Model, data and method: "
                           "github.com/mghazwan06-star/adyen-margin-for-growth-equity-case")
     widths(ws, {"A": 22, "B": 40, "C": 16, "D": 30, "E": 22, "F": 16, "G": 12})
 
@@ -838,6 +843,8 @@ def build():
     build_reverse(wb)
     build_scenarios(wb)
     build_comps(wb)
+    slots = build_charts.build(wb, sys.modules[__name__])
+    (HERE / "chart_slots.json").write_text(json.dumps(slots, indent=1, ensure_ascii=False))
     build_feb(wb)
     checks = [
         ("History: pre-tax profit rebuilt from its parts equals the reported figure in every half",
@@ -856,6 +863,7 @@ def build():
         ("Scenarios: probabilities sum to 100%", f'=IF(ABS({ref("sc_psum")}-1)<0.0001,"OK","CHECK")', ""),
         ("Scenarios: stored value of the selected scenario equals the live DCF", f'=IF(ABS({ref("sc_live")}-{ref("sc_store")})<0.01,"OK","CHECK")',
          "Re-paste the scenario values if an input changes"),
+        ("Chart data: every chart block reconciles to the model", f'=IF({ref("chart_chk")}="OK","OK","CHECK")', "Chart data tab"),
         ("Independent check: DCF value equals 01-model/check/dcf_check.py", "=IF(ABS(" + ref("vps") + "-B99)<0.01,\"OK\",\"CHECK\")",
          "Script value pasted in B99"),
     ]

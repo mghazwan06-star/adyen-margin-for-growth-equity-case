@@ -9,3 +9,6 @@ data/raw/*.pdf
 # Private working files (kept locally, not published)
 PROGRESS.md
 PLAN.md
+
+# Written by render_charts.py for the Excel cross-check
+01-model/check/excel-recalculated.xlsx
