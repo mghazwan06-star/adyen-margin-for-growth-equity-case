@@ -16,10 +16,13 @@ python3 01-model/check/dcf_check.py
 python3 01-model/check/recalc_values.py values.json
 ```
 
+**[`embed_values.py`](embed_values.py)** saves each formula's answer inside the workbook. The build writes formulas only; Excel works out the answers on opening, but Preview, Quick Look, Google Drive and GitHub do not, so without this step they show empty cells. Formulas are untouched.
+
 ## Rebuild everything
 
 ```bash
 python3 01-model/build/build_model.py                       # workbook from data/extracted/, solved values pasted
 python3 01-model/check/recalc_values.py values.json         # recalculate every cell
+python3 01-model/check/embed_values.py values.json          # save the answers in the xlsx so previews show numbers
 python3 01-model/build/report.py values.json                # report/adyen-equity-research.pdf
 ```

@@ -201,6 +201,7 @@ pip install -r requirements.txt
 python3 01-model/build/build_model.py                 # workbook from data/extracted/
 python3 01-model/check/dcf_check.py                   # independent rebuild must match to the cent
 python3 01-model/check/recalc_values.py values.json   # recalculate every cell
+python3 01-model/check/embed_values.py values.json    # save answers in the xlsx (previews show numbers)
 python3 01-model/build/report.py values.json          # PDF (needs Google Chrome)
 ```
 
